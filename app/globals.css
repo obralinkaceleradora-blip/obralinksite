@@ -665,6 +665,71 @@ html { scroll-padding-top: 76px; }
 /* celular: a frase de apoio do Método sai, a pedido do dono (16/12); no desktop ela continua */
 @media (max-width: 720px) { #t-metodo + .lead { display: none; } }
 
+/* ===== ecossistema ObraLink: três cartões que viram "Meta batida" (desenho e motion do Figma, 16/12) ===== */
+.eco { margin-top: clamp(88px, 12vw, 150px); }
+.eco-cabeca { text-align: center; margin-bottom: clamp(36px, 5vw, 56px); }
+.eco-formula { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; }
+.eco-pilula { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px 9px 14px; border-radius: 999px; font-size: 0.94rem; font-weight: 700; letter-spacing: -0.01em; color: var(--claro); background: rgba(244, 247, 242, 0.05); border: 1px solid rgba(252, 189, 24, 0.35); }
+.eco-pilula::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--ambar); }
+.eco-p2::before { background: var(--ambar-2); }
+.eco-p3::before { background: var(--claro); }
+.eco-mais { color: var(--musgo); font-weight: 600; font-size: 1.2rem; line-height: 1; }
+.eco-palco { position: relative; max-width: 1120px; margin-inline: auto; --vao: 17px; }
+.eco-cartoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--vao); }
+.eco-cartao {
+  display: flex; flex-direction: column; align-items: flex-start; padding: 28px 28px 30px; border-radius: 24px; text-decoration: none; color: var(--claro);
+  background: linear-gradient(180deg, var(--tinta-eco, rgba(252, 189, 24, 0.16)), transparent 60%), rgba(244, 247, 242, 0.04);
+  border: 1px solid rgba(244, 247, 242, 0.12);
+  transition: transform 0.8s cubic-bezier(0.6, 0, 0.2, 1), opacity 0.45s ease, border-color 0.2s;
+}
+.eco-verde { --tinta-eco: rgba(20, 83, 29, 0.5); }
+.eco-claro { --tinta-eco: rgba(244, 247, 242, 0.14); }
+.eco-icone { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: var(--ambar); color: var(--verde); }
+.eco-verde .eco-icone { background: var(--verde-3); color: var(--ambar); box-shadow: inset 0 0 0 1px rgba(252, 189, 24, 0.45); }
+.eco-claro .eco-icone { background: var(--claro); color: var(--verde); }
+.eco-rotulo { margin-top: 22px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ambar); }
+.eco-cartao h3 { margin-top: 8px; font-size: 1.75rem; line-height: 1.2; letter-spacing: -0.03em; }
+.eco-sub { margin-top: 6px; font-size: 0.9rem; font-weight: 600; color: var(--ambar); }
+.eco-cartao p { margin-top: 18px; color: var(--musgo); font-size: 1rem; line-height: 1.56; }
+@media (hover: hover) and (pointer: fine) { .eco-palco:not(.eco-em-meta) .eco-cartao:hover { border-color: rgba(252, 189, 24, 0.5); } }
+.eco-cartao:active { transform: scale(0.985); transition-duration: 0.16s; }
+/* virada: os cartões convergem para o do meio, encolhem e somem; o resultado aparece no mesmo lugar */
+.eco-em-meta .eco-cartao { opacity: 0; pointer-events: none; transform: translateX(calc(var(--k) * (100% + var(--vao)))) scale(0.62); transition: transform 0.8s cubic-bezier(0.6, 0, 0.2, 1), opacity 0.45s ease 0.35s; }
+.eco-meta { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; opacity: 0; transform: scale(0.78); transition: opacity 0.3s ease, transform 0.4s var(--ease); }
+.eco-em-meta .eco-meta { opacity: 1; transform: none; transition: opacity 0.6s ease 0.5s, transform 0.8s var(--ease) 0.5s; }
+.eco-meta-bloco { display: flex; align-items: center; gap: 40px; padding: 38px 64px 38px 46px; border-radius: 36px; background: linear-gradient(180deg, var(--verde-3), var(--verde)); border: 1.5px solid rgba(252, 189, 24, 0.55); box-shadow: 0 24px 80px -20px rgba(252, 189, 24, 0.28); }
+.eco-selo { position: relative; width: 172px; height: 172px; flex: none; display: grid; place-items: center; }
+.eco-selo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.eco-selo line { opacity: 0.18; transition: opacity 0.2s ease; }
+.eco-em-meta .eco-selo line { opacity: 1; transition: opacity 0.25s ease calc(0.75s + var(--i) * 45ms); }
+.eco-selo b { position: relative; font-family: var(--font-fractul), var(--font-sora), system-ui, sans-serif; font-size: 2.1rem; font-weight: 800; letter-spacing: -0.03em; color: var(--ambar); opacity: 0; transform: scale(0.8); transition: opacity 0.2s ease, transform 0.2s ease; }
+.eco-em-meta .eco-selo b { opacity: 1; transform: none; transition: opacity 0.4s ease 1.9s, transform 0.4s var(--ease) 1.9s; }
+.eco-meta-txt { display: grid; gap: 8px; }
+.eco-meta-txt strong { font-family: var(--font-fractul), var(--font-sora), system-ui, sans-serif; font-size: clamp(2.6rem, 5.4vw, 4.6rem); font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: var(--ambar); white-space: nowrap; }
+.eco-meta-txt span { color: var(--musgo); font-weight: 600; font-size: 1rem; }
+/* celular: cartões compactos empilhados; na virada eles convergem na vertical */
+@media (max-width: 860px) {
+  .eco-palco { --vao: 12px; }
+  .eco-cartoes { grid-template-columns: 1fr; }
+  .eco-cartao { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: center; padding: 18px 20px 20px; border-radius: 20px; }
+  .eco-icone { grid-row: 1 / span 3; width: 48px; height: 48px; border-radius: 14px; align-self: start; }
+  .eco-icone svg { width: 22px; height: 22px; }
+  .eco-rotulo { margin-top: 0; }
+  .eco-cartao h3 { margin-top: 4px; font-size: 1.35rem; }
+  .eco-sub { margin-top: 2px; }
+  .eco-cartao p { grid-column: 1 / -1; margin-top: 14px; font-size: 0.97rem; }
+  .eco-em-meta .eco-cartao { transform: translateY(calc(var(--k) * (100% + var(--vao)))) scale(0.62); }
+  .eco-meta-bloco { flex-direction: column; gap: 18px; padding: 30px 28px 32px; border-radius: 28px; text-align: center; }
+  .eco-selo { width: 128px; height: 128px; }
+  .eco-selo b { font-size: 1.6rem; }
+  .eco-meta-txt strong { font-size: 2.6rem; }
+  .eco-meta-txt span { font-size: 0.88rem; }
+  .eco-pilula { padding: 8px 14px 8px 11px; font-size: 0.86rem; gap: 8px; }
+  .eco-pilula::before { width: 10px; height: 10px; }
+  .eco-formula { gap: 8px; margin-top: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .eco-cartao, .eco-meta, .eco-selo line, .eco-selo b { transition: none !important; } }
+
 /* ===== hero no celular: topo mais justo, para o título e os botões caberem na primeira tela (16/12) ===== */
 @media (max-width: 720px) {
   .topo .wrap { padding-block: 14px; }

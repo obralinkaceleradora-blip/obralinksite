@@ -13,6 +13,7 @@ import { Conta } from "@/components/Conta";
 import { Revelador } from "@/components/Revelador";
 import { BarraFixa } from "@/components/BarraFixa";
 import { MenuMovel } from "@/components/MenuMovel";
+import { Ecossistema } from "@/components/Ecossistema";
 import { config, linkWhatsapp } from "@/lib/config";
 
 // "alt" = altura relativa na faixa: logos mais quadrados ganham altura para pesar igual aos compridos
@@ -194,46 +195,52 @@ export default function Home() {
           <div className="revela">
             <CrmDemo />
           </div>
-          <p className="lead" style={{ textAlign: "center", maxWidth: "62ch", margin: "clamp(56px, 8vw, 88px) auto clamp(32px, 5vw, 48px)" }}>
-            Um consultor da ObraLink realiza reuniões mensais para acompanhamento das estratégias e entrega de planejamentos para o mês seguinte.
-          </p>
-          <div className="gestao">
-            <article className="card-escuro revela">
-              <h3>Sistema ObraLink</h3>
-              <p>Monitoramento do desempenho da sua loja e das campanhas de tráfego.</p>
-              <ul className="lista-ok">
-                {["Sistema ObraLink de gestão e acompanhamento", "Suporte no grupo do WhatsApp", "Check-in analítico semanal", "Reunião mensal de resultados", "Planejamento estratégico mensal"].map((i) => (
-                  <li key={i}>
-                    <span className="ico-ok" aria-hidden>
-                      <Check size={15} strokeWidth={3} />
-                    </span>
-                    {i}
-                  </li>
-                ))}
-              </ul>
-            </article>
-            <article className="card-escuro revela">
-              <h3>ObraLink Academy</h3>
-              <p>Curso de formação profissional voltado para lojas de materiais de construção, para capacitar equipes com conhecimento prático e aplicável no dia a dia da operação.</p>
-              <div className="modulos">
-                {["Método Meta Batida", "Clube do Profissional", "Controle suas vendas com o CRM", "Manual de stories"].map((m) => (
-                  <div className="modulo" key={m}>
-                    <small>Módulo</small>
-                    {m}
-                  </div>
-                ))}
-              </div>
-            </article>
-            <article className="card-escuro gestao-larga revela">
-              <h3>Acompanhamento anual de ações</h3>
-              <p>Masterclass mensal ao vivo em grupo e, até o dia 25 de cada mês, arquivos editáveis no Canva para você trocar a logo e programar no seu Instagram.</p>
-              <div className="ano" aria-hidden>
-                {["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"].map((m) => (
-                  <span key={m}>{m}</span>
-                ))}
-              </div>
-            </article>
-          </div>
+          <Ecossistema />
+          {/* cartões de gestão e educação: saíram a pedido do Gabriel (16/12), que pôs o Ecossistema no lugar; ligam de volta em lib/config.ts */}
+          {config.mostrarGestao && (
+            <>
+            <p className="lead" style={{ textAlign: "center", maxWidth: "62ch", margin: "clamp(56px, 8vw, 88px) auto clamp(32px, 5vw, 48px)" }}>
+              Um consultor da ObraLink realiza reuniões mensais para acompanhamento das estratégias e entrega de planejamentos para o mês seguinte.
+            </p>
+            <div className="gestao">
+              <article className="card-escuro revela">
+                <h3>Sistema ObraLink</h3>
+                <p>Monitoramento do desempenho da sua loja e das campanhas de tráfego.</p>
+                <ul className="lista-ok">
+                  {["Sistema ObraLink de gestão e acompanhamento", "Suporte no grupo do WhatsApp", "Check-in analítico semanal", "Reunião mensal de resultados", "Planejamento estratégico mensal"].map((i) => (
+                    <li key={i}>
+                      <span className="ico-ok" aria-hidden>
+                        <Check size={15} strokeWidth={3} />
+                      </span>
+                      {i}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+              <article className="card-escuro revela">
+                <h3>ObraLink Academy</h3>
+                <p>Curso de formação profissional voltado para lojas de materiais de construção, para capacitar equipes com conhecimento prático e aplicável no dia a dia da operação.</p>
+                <div className="modulos">
+                  {["Método Meta Batida", "Clube do Profissional", "Controle suas vendas com o CRM", "Manual de stories"].map((m) => (
+                    <div className="modulo" key={m}>
+                      <small>Módulo</small>
+                      {m}
+                    </div>
+                  ))}
+                </div>
+              </article>
+              <article className="card-escuro gestao-larga revela">
+                <h3>Acompanhamento anual de ações</h3>
+                <p>Masterclass mensal ao vivo em grupo e, até o dia 25 de cada mês, arquivos editáveis no Canva para você trocar a logo e programar no seu Instagram.</p>
+                <div className="ano" aria-hidden>
+                  {["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"].map((m) => (
+                    <span key={m}>{m}</span>
+                  ))}
+                </div>
+              </article>
+            </div>
+            </>
+          )}
         </div>
       </section>
 

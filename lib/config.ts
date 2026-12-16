@@ -15,6 +15,7 @@ export const config = {
   mostrarResultados: true, // [APROVAR] números das ações (Proposta p19 a p21)
   mostrarPreco: false, // [DECIDIR] ObraLink Pro R$ 2.997/mês (Proposta p24)
   mostrarQuemConduz: false, // retirado a pedido do Gabriel em 16/12 ("essa sessão pode tirar")
+  mostrarGestao: false, // cartões Sistema ObraLink, ObraLink Academy e Acompanhamento anual: trocados pelo Ecossistema em 16/12
 };
 
 export function linkWhatsapp(extra?: string) {
