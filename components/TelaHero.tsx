@@ -51,7 +51,8 @@ export function TelaHero() {
 
   useEffect(() => {
     if (!visto || window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.location.search.includes("estatico")) return;
-    const t = setInterval(() => setN((x) => x + 1), 2800);
+    // 1,8 s por aviso: o mesmo tempo do @keyframes aviso em globals.css
+    const t = setInterval(() => setN((x) => x + 1), 1800);
     return () => clearInterval(t);
   }, [visto]);
 
