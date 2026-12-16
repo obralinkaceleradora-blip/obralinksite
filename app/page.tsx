@@ -614,11 +614,8 @@ export default function Home() {
             <a href="#diagnostico">Diagnóstico</a>
             <a href="#como-funciona">Como funciona</a>
             {config.instagram && <a href={config.instagram}>Instagram</a>}
-            <a href={wa}>WhatsApp</a>
+            {config.whatsapp && <a href={wa}>WhatsApp</a>}
           </nav>
-          <p>
-            {config.razaoSocial} · CNPJ {config.cnpj}
-          </p>
         </div>
       </footer>
     </>

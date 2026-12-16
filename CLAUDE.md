@@ -5,7 +5,7 @@ Site institucional da ObraLink, uma página só. Objetivo: a loja pedir o Diagn�
 ## Onde mora cada coisa
 - `app/page.tsx`: todas as seções, na ordem (topo, parceiros, venda passiva + método, funil, engrenagem, gestão, resultados, diagnóstico, 50/50, como começa, quem conduz + FAQ, fecho, rodapé).
 - `app/globals.css`: o visual inteiro (tokens no `:root`). Verde #063009, âmbar #FCBD18, Sora.
-- `lib/config.ts`: WhatsApp, Instagram, razão social, CNPJ e as **travas** (parceiros, resultados, preço, quem conduz). Bloco desligado não vai para o HTML.
+- `lib/config.ts`: WhatsApp, Instagram e as **travas** (parceiros, resultados, preço, quem conduz). Bloco desligado não vai para o HTML.
 - `lib/indicadores.ts`: faixas do diagnóstico, copiadas da "ObraLink Diagnóstico INDICADORES.pdf".
 - `components/`: `Selo` (o selo de aceleração em 24 barras, assinatura do site), `PainelVivo` (painel ilustrativo do Sistema ObraLink), `Pilares`, `Funil`, `Diagnostico`, `Conta`, `Revelador`.
 - `public/img/`: fotos, logo e logos dos parceiros (em branco). `public/img/pro/`: telas exportadas do Figma "ObraLink Pro — Redesign" (arquivo aNfQZzlqCwmp5e9AVE7pOV), usadas em `TelaHero` (topo) e `TourPro` (seção do sistema). Para atualizar, exporte o frame de novo e substitua o .webp com o mesmo nome.

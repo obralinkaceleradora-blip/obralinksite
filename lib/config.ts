@@ -7,8 +7,8 @@ export const config = {
   mensagemWhatsapp:
     "Olá! Quero o diagnóstico comercial da minha loja. (Página: site)",
   instagram: "", // [PENDENTE] ex.: "https://instagram.com/obralink"
-  razaoSocial: "[RAZÃO SOCIAL]",
-  cnpj: "[CNPJ]",
+  // Razão social e CNPJ saíram do rodapé a pedido do Gabriel (16/12). O atalho de WhatsApp do rodapé
+  // só aparece quando o número acima estiver preenchido.
 
   // Travas: ligue só depois do ok do dono.
   mostrarParceiros: true, // [APROVAR] logos e nomes dos parceiros (Proposta p3)
