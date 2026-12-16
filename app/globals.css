@@ -48,7 +48,8 @@ button, summary, .botao { -webkit-user-select: none; user-select: none; }
 
 .wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: clamp(20px, 5vw, 40px); }
 
-h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -0.035em; text-wrap: balance; }
+/* títulos em Fractul (fonte principal da marca); textos, botões e rótulos em Sora (secundária) */
+h1, h2, h3 { margin: 0; font-family: var(--font-fractul), var(--font-sora), system-ui, sans-serif; font-weight: 800; letter-spacing: -0.035em; text-wrap: balance; }
 h1 { font-size: clamp(2.4rem, 6.2vw, 5.35rem); line-height: 1.02; }
 h2 { font-size: clamp(2rem, 4.4vw, 3.55rem); line-height: 1.06; }
 h3 { font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.2; letter-spacing: -0.02em; }
@@ -111,7 +112,7 @@ p { margin: 0; text-wrap: pretty; }
 
 /* hero */
 .hero { padding-top: clamp(36px, 7vh, 84px); overflow: hidden; text-align: center; }
-.hero h1 { margin-inline: auto; max-width: 17.5ch; font-family: var(--font-fractul), var(--font-sora), system-ui, sans-serif; }
+.hero h1 { margin-inline: auto; max-width: 17.5ch; }
 .hero-selo { display: inline-flex; margin: 0 0 22px; padding: 7px 16px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.02em; color: var(--ambar); border: 1px solid rgba(252, 189, 24, 0.4); background: rgba(252, 189, 24, 0.08); }
 .hero .lead { margin: 26px auto 0; max-width: 42ch; }
 .hero .acoes { margin-top: 38px; }
@@ -349,7 +350,7 @@ p { margin: 0; text-wrap: pretty; }
 .resultados { max-width: 1040px; margin-inline: auto; display: grid; }
 .resultado { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: end; padding-block: clamp(26px, 4vw, 40px); border-top: 1px solid var(--linha); }
 .resultado:last-child { border-bottom: 1px solid var(--linha); }
-.resultado-num { font-size: clamp(2.5rem, 6vw, 4.875rem); font-weight: 800; letter-spacing: -0.045em; line-height: 0.95; color: var(--ambar); white-space: nowrap; }
+.resultado-num { font-family: var(--font-fractul), var(--font-sora), system-ui, sans-serif; font-size: clamp(2.5rem, 6vw, 4.875rem); font-weight: 800; letter-spacing: -0.045em; line-height: 0.95; color: var(--ambar); white-space: nowrap; }
 .resultado-txt b { display: block; font-size: 1.15rem; }
 .resultado-txt span { color: var(--musgo); }
 @media (max-width: 720px) { .resultado { grid-template-columns: 1fr; gap: 10px; } }
@@ -592,7 +593,7 @@ p { margin: 0; text-wrap: pretty; }
 
   /* case: números grandes */
   .case .resultado { grid-template-columns: 1fr; gap: 10px; padding-block: 24px; }
-  .case .resultado-num { font-size: clamp(2.3rem, 11.2vw, 3rem); letter-spacing: -0.045em; line-height: 0.95; }
+  .case .resultado-num { font-size: clamp(2.6rem, 13vw, 3.4rem); letter-spacing: -0.045em; line-height: 0.95; }
 }
 @keyframes trilho { from { transform: scaleX(0.2); } to { transform: scaleX(1); } }
 
