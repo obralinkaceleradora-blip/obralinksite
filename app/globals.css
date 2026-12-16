@@ -111,7 +111,7 @@ p { margin: 0; text-wrap: pretty; }
 
 /* hero */
 .hero { padding-top: clamp(36px, 7vh, 84px); overflow: hidden; text-align: center; }
-.hero h1 { margin-inline: auto; max-width: 17.5ch; }
+.hero h1 { margin-inline: auto; max-width: 17.5ch; font-family: var(--font-fractul), var(--font-sora), system-ui, sans-serif; }
 .hero-selo { display: inline-flex; margin: 0 0 22px; padding: 7px 16px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.02em; color: var(--ambar); border: 1px solid rgba(252, 189, 24, 0.4); background: rgba(252, 189, 24, 0.08); }
 .hero .lead { margin: 26px auto 0; max-width: 42ch; }
 .hero .acoes { margin-top: 38px; }
@@ -601,6 +601,7 @@ p { margin: 0; text-wrap: pretty; }
 @keyframes sobe-pal { from { opacity: 0; transform: translateY(0.45em); } }
 @keyframes surge { from { opacity: 0; transform: translateY(var(--d, 10px)); } }
 @keyframes some { from { opacity: 0; } }
+.hero .cola { white-space: nowrap; }
 .hero .pal { display: inline-block; animation: sobe-pal 0.7s var(--ease) backwards; animation-delay: calc(var(--i) * 40ms - var(--i) * var(--i) * 1.2ms); }
 .hero-selo { animation: some 0.5s ease backwards; }
 .hero .lead { animation: surge 0.6s var(--ease) 0.24s backwards; }
@@ -647,6 +648,17 @@ html { scroll-padding-top: 76px; }
 .tour-pronta .tour-aba.ativa { transition: color 0.16s ease 0.14s, transform 0.16s var(--ease); }
 .tour-pronta.tour-manual .tour-aba.ativa { transition: color 0.14s ease 0.07s, transform 0.16s var(--ease); }
 @media (prefers-reduced-motion: reduce) { .tour-pronta .tour-pilula { transition: none; } }
+
+/* ===== hero no celular: topo mais justo, para o título e os botões caberem na primeira tela (16/12) ===== */
+@media (max-width: 720px) {
+  .topo .wrap { padding-block: 14px; }
+  .hero { padding-top: 18px; }
+  .hero-selo { margin-bottom: 18px; }
+  .hero .lead { margin-top: 18px; }
+  .hero .acoes { margin-top: 28px; }
+  .prova { margin-top: 20px; }
+  .palco { margin-top: 44px; }
+}
 
 /* ===== menu do celular: três traços que abrem um painel com os atalhos (16/12) ===== */
 .menu-botao {

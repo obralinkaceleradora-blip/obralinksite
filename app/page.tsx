@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { Fragment } from "react";
 import { ArrowRight, Check, X, ChevronRight, Plus, BadgeCheck, TrendingUp, PiggyBank } from "lucide-react";
 import { Selo } from "@/components/Selo";
 import { TelaHero } from "@/components/TelaHero";
@@ -30,7 +31,15 @@ const PARCEIROS = [
 // dias do calendário de exemplo (Proposta p8): mês inteiro = Festival da Primavera,
 // uma semana = Semana Especial, toda sexta = SPO (sexta do produto e oferta)
 // título do hero palavra por palavra, para a entrada em onda (o texto é o mesmo; * marca a palavra em âmbar)
-const TITULO = "O método *referência em aceleração de lojas do varejo da construção civil.".split(" ");
+const TITULO = "O Método *Referência no Brasil para Lojas MatCon".split(" ");
+// palavras que não se separam da seguinte na quebra de linha ("no Brasil" anda junto)
+const COLA = new Set(["no"]);
+const GRUPOS = TITULO.reduce<number[][]>((gs, _p, i) => {
+  const ult = gs[gs.length - 1];
+  if (ult && COLA.has(TITULO[ult[ult.length - 1]].replace("*", ""))) ult.push(i);
+  else gs.push([i]);
+  return gs;
+}, []);
 
 const DIAS = Array.from({ length: 30 }, (_, i) => i + 1);
 const tipoDia = (d: number) => (d % 7 === 6 ? "dia-spo" : d >= 15 && d <= 21 ? "dia-s" : "dia-f");
@@ -80,12 +89,19 @@ export default function Home() {
             <div className="wrap">
               <p className="hero-selo">Método ObraLink · marketing e comercial</p>
               <h1 id="titulo" aria-label={TITULO.join(" ").replace("*", "")}>
-                {TITULO.map((p, i) => (
-                  <span key={i} aria-hidden>
-                    <span className={p.startsWith("*") ? "pal acento" : "pal"} style={{ "--i": i } as React.CSSProperties}>
-                      {p.replace("*", "")}
+                {GRUPOS.map((g, gi) => (
+                  <span key={gi} aria-hidden>
+                    <span className="cola">
+                      {g.map((i, k) => (
+                        <Fragment key={i}>
+                          <span className={TITULO[i].startsWith("*") ? "pal acento" : "pal"} style={{ "--i": i } as React.CSSProperties}>
+                            {TITULO[i].replace("*", "")}
+                          </span>
+                          {k < g.length - 1 ? " " : ""}
+                        </Fragment>
+                      ))}
                     </span>
-                    {i < TITULO.length - 1 ? " " : ""}
+                    {gi < GRUPOS.length - 1 ? " " : ""}
                   </span>
                 ))}
               </h1>

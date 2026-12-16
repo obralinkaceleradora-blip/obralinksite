@@ -1,11 +1,21 @@
 import type { Metadata, Viewport } from "next";
 import { Sora } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
 const sora = Sora({
   variable: "--font-sora",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+// Fractul é a fonte principal da marca (manual de identidade); no site ela entra no título do hero.
+const fractul = localFont({
+  src: "./fontes/Fractul-ExtraBold.otf",
+  weight: "800",
+  style: "normal",
+  variable: "--font-fractul",
   display: "swap",
 });
 
@@ -28,7 +38,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={sora.variable}>
+    <html lang="pt-BR" className={`${sora.variable} ${fractul.variable}`}>
       <body>
         {children}
         {/* só no ambiente local: script de captura do Figma (não vai para o site publicado) */}
