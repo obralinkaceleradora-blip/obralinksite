@@ -662,6 +662,9 @@ html { scroll-padding-top: 76px; }
 .tour-pronta.tour-manual .tour-aba.ativa { transition: color 0.14s ease 0.07s, transform 0.16s var(--ease); }
 @media (prefers-reduced-motion: reduce) { .tour-pronta .tour-pilula { transition: none; } }
 
+/* celular: a frase de apoio do Método sai, a pedido do dono (16/12); no desktop ela continua */
+@media (max-width: 720px) { #t-metodo + .lead { display: none; } }
+
 /* ===== hero no celular: topo mais justo, para o título e os botões caberem na primeira tela (16/12) ===== */
 @media (max-width: 720px) {
   .topo .wrap { padding-block: 14px; }
