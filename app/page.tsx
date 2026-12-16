@@ -41,8 +41,14 @@ const GRUPOS = TITULO.reduce<number[][]>((gs, _p, i) => {
   return gs;
 }, []);
 
-const DIAS = Array.from({ length: 30 }, (_, i) => i + 1);
-const tipoDia = (d: number) => (d % 7 === 6 ? "dia-spo" : d >= 15 && d <= 21 ? "dia-s" : "dia-f");
+// Calendário de exemplo: os mesmos dados da tela "Calendário de ações" do ObraLink Pro (Outubro, tema Primavera das Cores).
+// O mês começa numa quinta; Feirão de Tintas de 8 a 10; toda sexta tem ação no Clube; dia 12 é feriado.
+const VAZIOS = 4;
+const DIAS = Array.from({ length: 31 }, (_, i) => i + 1);
+const FEIRAO = [8, 9, 10];
+const CLUBE = [2, 9, 16, 23, 30];
+const tipoDia = (d: number) =>
+  [FEIRAO.includes(d) ? "dia-feirao" : "", CLUBE.includes(d) ? "dia-clube" : "", d === 12 ? "dia-feriado" : ""].filter(Boolean).join(" ");
 
 export default function Home() {
   const wa = linkWhatsapp();
@@ -341,11 +347,15 @@ export default function Home() {
               <article className="bloco bloco-coluna b-3 revela">
                 <h3>Script de vendas</h3>
                 <p>Cada etapa da conversa com o cliente, do primeiro contato até o pós-venda.</p>
-                <div className="bolha">
-                  Olá <mark>[nome]</mark>! Aqui é <mark>[seu nome]</mark>, especialista em vendas da <mark>[nome da loja]</mark>. Vi que você se interessou pelo nosso{" "}
-                  <mark>[nome do produto]</mark>.<small>mensagem inicial do script</small>
-                </div>
-                <p className="fonte">Responder o cliente no máximo em 5 minutos tende a aumentar a chance de uma venda em até 80%.</p>
+                <figure className="print">
+                  <img
+                    src="/img/script-vendas-whatsapp.webp"
+                    alt="Página do script de vendas pelo WhatsApp, Etapa 01, Chegada do Lead: responder em até 5 minutos, criar conexão, se apresentar, se posicionar e os dois modelos de mensagem inicial"
+                    loading="lazy"
+                    width={736}
+                    height={558}
+                  />
+                </figure>
               </article>
               <article className="bloco b-2 revela">
                 <h3>Rotina do vendedor</h3>
@@ -374,9 +384,15 @@ export default function Home() {
               <article className="bloco b-2 revela">
                 <h3>Calendário de ações</h3>
                 <p>Datas, feirões e ativações planejadas mês a mês.</p>
-                <div className="calendario" aria-label="Exemplo de calendário de um mês">
+                <p className="cal-mes">
+                  <b>Outubro</b> · tema do mês: Primavera das Cores
+                </p>
+                <div className="calendario" aria-label="Exemplo de calendário de outubro">
                   {["D", "S", "T", "Q", "Q", "S", "S"].map((d, i) => (
                     <b key={i}>{d}</b>
+                  ))}
+                  {Array.from({ length: VAZIOS }).map((_, i) => (
+                    <span key={`v${i}`} className="dia-vazio" aria-hidden />
                   ))}
                   {DIAS.map((d) => (
                     <span key={d} className={tipoDia(d)}>
@@ -386,16 +402,16 @@ export default function Home() {
                 </div>
                 <ul className="legenda">
                   <li>
-                    <i style={{ background: "rgba(252,189,24,.3)" }} />
-                    Festival da Primavera · o mês inteiro
+                    <i style={{ background: "var(--ambar)" }} />
+                    Feirão de Tintas · 8 a 10/10
                   </li>
                   <li>
                     <i style={{ background: "var(--verde)" }} />
-                    Semana especial
+                    Ação no Clube · toda sexta
                   </li>
                   <li>
-                    <i style={{ background: "var(--ambar)" }} />
-                    SPO · sexta do produto e oferta
+                    <i style={{ background: "rgba(6,48,9,.16)" }} />
+                    Feriado
                   </li>
                 </ul>
               </article>
@@ -424,6 +440,11 @@ export default function Home() {
                         </span>
                         {i}
                       </li>
+                    ))}
+                  </ul>
+                  <ul className="recursos" aria-label="Recursos do ObraLink CRM">
+                    {["Automações com IA", "Multiatendimento", "Agente de IA 24h", "WhatsApp e Instagram em uma tela", "Follow-ups programados"].map((r) => (
+                      <li key={r}>{r}</li>
                     ))}
                   </ul>
                 </div>

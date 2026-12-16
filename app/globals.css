@@ -314,16 +314,29 @@ p { margin: 0; text-wrap: pretty; }
 .bolha { margin-top: 18px; background: #dcf7c5; color: #10240f; border-radius: 4px 18px 18px 18px; padding: 16px 18px; font-size: 0.98rem; line-height: 1.5; box-shadow: 0 10px 24px -16px rgba(6, 48, 9, 0.6); }
 .bolha mark { background: rgba(252, 189, 24, 0.55); color: inherit; padding: 0 3px; border-radius: 4px; }
 .bolha small { display: block; text-align: right; font-size: 0.72rem; color: rgba(16, 36, 15, 0.55); margin-top: 6px; }
+.print { margin: 18px 0 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--linha-verde); background: #fff; box-shadow: 0 10px 24px -18px rgba(6, 48, 9, 0.6); }
+.print img { display: block; width: 100%; height: auto; }
+.bloco-coluna .print { margin-top: auto; }
+.bloco-coluna > p:first-of-type + .print { margin-top: 18px; }
+.recursos { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.recursos li { padding: 8px 14px; border-radius: 999px; font-size: 0.86rem; font-weight: 700; color: var(--verde); background: rgba(6, 48, 9, 0.06); border: 1px solid var(--linha-verde); }
+@media (max-width: 560px) { .recursos { gap: 6px; } .recursos li { padding: 7px 11px; font-size: 0.8125rem; } }
 .fonte { margin-top: 14px; font-size: 0.8rem; color: rgba(6, 48, 9, 0.55) !important; }
 .agenda { list-style: none; margin: 14px 0 0; padding: 0; display: grid; }
 .agenda li { display: grid; grid-template-columns: 58px 1fr; gap: 12px; padding: 9px 0; border-top: 1px dashed rgba(6, 48, 9, 0.18); font-size: 0.92rem; font-weight: 600; }
 .agenda time { font-weight: 800; }
 .agenda-lei { margin-top: 14px; font-size: 0.88rem; font-weight: 700; color: var(--verde) !important; }
-.calendario { margin-top: 14px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; font-size: 0.7rem; font-weight: 700; text-align: center; }
+.calendario { margin-top: 10px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; font-size: 0.7rem; font-weight: 700; text-align: center; }
 .calendario span { aspect-ratio: 1; display: grid; place-items: center; border-radius: 7px; background: rgba(6, 48, 9, 0.05); color: rgba(6, 48, 9, 0.6); }
-.calendario .dia-f { background: rgba(252, 189, 24, 0.3); color: var(--verde); }
-.calendario .dia-s { background: var(--verde); color: var(--claro); }
-.calendario .dia-spo { background: var(--ambar); color: var(--verde); }
+.calendario .dia-vazio { background: none; }
+.calendario .dia-clube { background: var(--verde); color: var(--claro); }
+.calendario .dia-feirao { background: var(--ambar); color: var(--verde); }
+/* dia que é feirão e ação no Clube ao mesmo tempo: âmbar com um ponto verde */
+.calendario .dia-feirao.dia-clube { position: relative; }
+.calendario .dia-feirao.dia-clube::after { content: ""; position: absolute; right: 4px; top: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--verde); }
+.calendario .dia-feriado { background: rgba(6, 48, 9, 0.16); color: rgba(6, 48, 9, 0.5); }
+.cal-mes { margin-top: 14px; font-size: 0.82rem; color: rgba(6, 48, 9, 0.7) !important; }
+.cal-mes b { color: var(--verde); }
 .calendario b { color: rgba(6, 48, 9, 0.5); font-size: 0.64rem; }
 .legenda { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; font-size: 0.8rem; font-weight: 600; color: rgba(6, 48, 9, 0.78); }
 .legenda i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 8px; vertical-align: -1px; }
