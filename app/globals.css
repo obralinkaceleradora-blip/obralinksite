@@ -314,10 +314,6 @@ p { margin: 0; text-wrap: pretty; }
 .bolha { margin-top: 18px; background: #dcf7c5; color: #10240f; border-radius: 4px 18px 18px 18px; padding: 16px 18px; font-size: 0.98rem; line-height: 1.5; box-shadow: 0 10px 24px -16px rgba(6, 48, 9, 0.6); }
 .bolha mark { background: rgba(252, 189, 24, 0.55); color: inherit; padding: 0 3px; border-radius: 4px; }
 .bolha small { display: block; text-align: right; font-size: 0.72rem; color: rgba(16, 36, 15, 0.55); margin-top: 6px; }
-.print { margin: 18px 0 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--linha-verde); background: #fff; box-shadow: 0 10px 24px -18px rgba(6, 48, 9, 0.6); }
-.print img { display: block; width: 100%; height: auto; }
-.bloco-coluna .print { margin-top: auto; }
-.bloco-coluna > p:first-of-type + .print { margin-top: 18px; }
 .recursos { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .recursos li { padding: 8px 14px; border-radius: 999px; font-size: 0.86rem; font-weight: 700; color: var(--verde); background: rgba(6, 48, 9, 0.06); border: 1px solid var(--linha-verde); }
 @media (max-width: 560px) { .recursos { gap: 6px; } .recursos li { padding: 7px 11px; font-size: 0.8125rem; } }

@@ -347,15 +347,11 @@ export default function Home() {
               <article className="bloco bloco-coluna b-3 revela">
                 <h3>Script de vendas</h3>
                 <p>Cada etapa da conversa com o cliente, do primeiro contato até o pós-venda.</p>
-                <figure className="print">
-                  <img
-                    src="/img/script-vendas-whatsapp.webp"
-                    alt="Página do script de vendas pelo WhatsApp, Etapa 01, Chegada do Lead: responder em até 5 minutos, criar conexão, se apresentar, se posicionar e os dois modelos de mensagem inicial"
-                    loading="lazy"
-                    width={736}
-                    height={558}
-                  />
-                </figure>
+                <div className="bolha">
+                  Olá <mark>[nome]</mark>! Aqui é <mark>[seu nome]</mark>, especialista em vendas da <mark>[nome da loja]</mark>. Vi que você se interessou pelo nosso{" "}
+                  <mark>[nome do produto]</mark>.<small>mensagem inicial do script</small>
+                </div>
+                <p className="fonte">Responder o cliente no máximo em 5 minutos tende a aumentar a chance de uma venda em até 80%.</p>
               </article>
               <article className="bloco b-2 revela">
                 <h3>Rotina do vendedor</h3>
