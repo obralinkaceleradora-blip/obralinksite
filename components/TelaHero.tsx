@@ -40,6 +40,16 @@ export function TelaHero() {
   const ref = useRef<HTMLDivElement>(null);
   const [n, setN] = useState(0);
   const [visto, setVisto] = useState(false);
+  const [celular, setCelular] = useState(false);
+
+  // no celular os avisos passam mais rápido; acompanha a mudança de largura da janela
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 720px)");
+    const ler = () => setCelular(mq.matches);
+    ler();
+    mq.addEventListener("change", ler);
+    return () => mq.removeEventListener("change", ler);
+  }, []);
 
   useEffect(() => {
     const el = ref.current;
@@ -51,10 +61,10 @@ export function TelaHero() {
 
   useEffect(() => {
     if (!visto || window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.location.search.includes("estatico")) return;
-    // 1,8 s por aviso: o mesmo tempo do @keyframes aviso em globals.css
-    const t = setInterval(() => setN((x) => x + 1), 1800);
+    // os mesmos tempos das animações em globals.css: 2,8 s no desktop, 1,8 s no celular (até 720 px)
+    const t = setInterval(() => setN((x) => x + 1), celular ? 1800 : 2800);
     return () => clearInterval(t);
-  }, [visto]);
+  }, [visto, celular]);
 
   const a = EVENTOS[n % EVENTOS.length];
   const b = EVENTOS[(n + 3) % EVENTOS.length];

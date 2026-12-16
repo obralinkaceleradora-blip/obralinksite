@@ -500,10 +500,10 @@ p { margin: 0; text-wrap: pretty; }
   position: absolute; display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; width: 330px;
   padding: 12px 14px; border-radius: 16px; background: rgba(6, 30, 11, 0.92); border: 1px solid rgba(252, 189, 24, 0.3);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.7);
-  text-align: left; animation: aviso 1.8s var(--ease) both;
+  text-align: left; animation: aviso 2.8s var(--ease) both;
 }
 .aviso-esq { left: -6%; top: 46%; }
-.aviso-dir { right: -6%; top: 70%; animation-delay: 0.22s; }
+.aviso-dir { right: -6%; top: 70%; animation-delay: 0.35s; }
 .aviso-ico { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: rgba(255, 255, 255, 0.08); color: var(--musgo); }
 .aviso-venda .aviso-ico { background: rgba(252, 189, 24, 0.16); color: var(--ambar); }
 .aviso-txt { display: grid; min-width: 0; }
@@ -511,13 +511,14 @@ p { margin: 0; text-wrap: pretty; }
 .aviso-txt small { font-size: 0.76rem; color: rgba(244, 247, 242, 0.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .aviso-valor { font-weight: 800; font-size: 0.95rem; }
 .aviso-venda .aviso-valor { color: var(--ambar); }
-/* aviso: entra em 0,2 s, fica 1,4 s, sai em 0,2 s; o ciclo inteiro dura 1,8 s (igual ao intervalo em TelaHero.tsx) */
-@keyframes aviso { 0% { opacity: 0; transform: translateY(10px) scale(0.97); filter: blur(3px); } 11%, 89% { opacity: 1; transform: none; filter: none; } 100% { opacity: 0; transform: translateY(-6px); } }
+/* avisos: no desktop cada um dura 2,8 s; no celular (até 720 px) o ciclo é mais rápido, 1,8 s. Os mesmos tempos estão em TelaHero.tsx */
+@keyframes aviso { 0% { opacity: 0; transform: translateY(14px) scale(0.96); filter: blur(4px); } 14%, 82% { opacity: 1; transform: none; filter: none; } 100% { opacity: 0; transform: translateY(-8px); } }
+@keyframes aviso-rapido { 0% { opacity: 0; transform: translateY(10px) scale(0.97); filter: blur(3px); } 11%, 89% { opacity: 1; transform: none; filter: none; } 100% { opacity: 0; transform: translateY(-6px); } }
 .tela-legenda { margin-top: 18px; font-size: 0.78rem; color: rgba(244, 247, 242, 0.45); font-weight: 500; position: relative; z-index: 3; }
 @media (max-width: 1180px) { .aviso-esq { left: 2%; } .aviso-dir { right: 2%; } }
 @media (max-width: 720px) {
   .avisos { position: relative; inset: auto; display: grid; gap: 8px; margin-top: 14px; }
-  .aviso { position: relative; left: auto; right: auto; top: auto; width: 100%; }
+  .aviso { position: relative; left: auto; right: auto; top: auto; width: 100%; animation-name: aviso-rapido; animation-duration: 1.8s; }
   .aviso-dir { display: none; }
   .janela { border-radius: 12px; }
 }
