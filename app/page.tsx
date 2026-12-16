@@ -11,6 +11,7 @@ import { Diagnostico } from "@/components/Diagnostico";
 import { Conta } from "@/components/Conta";
 import { Revelador } from "@/components/Revelador";
 import { BarraFixa } from "@/components/BarraFixa";
+import { MenuMovel } from "@/components/MenuMovel";
 import { config, linkWhatsapp } from "@/lib/config";
 
 // "alt" = altura relativa na faixa: logos mais quadrados ganham altura para pesar igual aos compridos
@@ -42,10 +43,18 @@ export default function Home() {
     </a>
   );
 
+  // atalhos do menu do celular: os mesmos rótulos do menu do topo
+  const atalhos = [
+    { href: "#metodo", rotulo: "Método" },
+    ...(config.mostrarResultados ? [{ href: "#resultados", rotulo: "Resultados" }] : []),
+    { href: "#como-funciona", rotulo: "Como funciona" },
+  ];
+  const rotuloCta = "Quero o diagnóstico da minha loja";
+
   return (
     <>
       <Revelador />
-      <BarraFixa href="#diagnostico" />
+      <BarraFixa href="#diagnostico" atalhos={atalhos} hrefCta={wa} rotuloCta={rotuloCta} />
 
       {/* ficha: kit H · topo com produto vivo (pagina-foda, régua v2) */}
       <div className="escuro grade brilho">
@@ -62,6 +71,7 @@ export default function Home() {
                 Diagnóstico
               </a>
             </nav>
+            <MenuMovel atalhos={atalhos} hrefCta={wa} rotuloCta={rotuloCta} />
           </div>
         </header>
 

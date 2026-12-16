@@ -2,11 +2,12 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useState } from "react";
+import { MenuMovel, type Atalho } from "./MenuMovel";
 
 // Barra fina que aparece depois do hero: marca, o selo de 24 barras como progresso da rolagem e o atalho do diagnóstico.
 const N = 24;
 
-export function BarraFixa({ href }: { href: string }) {
+export function BarraFixa({ href, atalhos, hrefCta, rotuloCta }: { href: string; atalhos: Atalho[]; hrefCta: string; rotuloCta: string }) {
   const [on, setOn] = useState(false);
   const [aceso, setAceso] = useState(0);
 
@@ -59,6 +60,7 @@ export function BarraFixa({ href }: { href: string }) {
           <a className="botao botao-ambar barra-cta" href={href}>
             Diagnóstico
           </a>
+          <MenuMovel atalhos={atalhos} hrefCta={hrefCta} rotuloCta={rotuloCta} ativo={on} />
         </div>
       </div>
     </div>
