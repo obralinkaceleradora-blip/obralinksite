@@ -20,3 +20,4 @@ Site institucional da ObraLink, uma página só. Objetivo: a loja pedir o Diagn�
 ## Rodar e publicar
 - Local: `npm run dev -- -p 3210`.
 - Versão final: `npm run build` gera a pasta `out/` (site estático, sobe em qualquer hospedagem; Cloudflare Pages recomendado). Publicar só com o ok do dono.
+- Hostinger (app Node.js ligado ao GitHub `obralinkaceleradora-blip/obralinksite`): o build precisa ser `next build --webpack`. O servidor de build deles não roda o Turbopack do Next 16.3.3+ (glibc antiga). Lá o site roda em modo servidor; a Hostinger troca o `output: "export"` por `standalone` sozinha, então a pasta de saída no painel fica `.next`.
