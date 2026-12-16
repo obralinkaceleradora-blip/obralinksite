@@ -302,10 +302,10 @@ p { margin: 0; text-wrap: pretty; }
 .bloco-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(2, 21, 7, 0) 25%, rgba(2, 21, 7, 0.94)); }
 .bloco-foto .bloco-txt { position: relative; z-index: 1; padding: clamp(22px, 3vw, 32px); }
 .bloco-foto p { color: rgba(244, 247, 242, 0.85); }
-.bloco-capa { padding: 0; display: flex; flex-direction: column; background: var(--verde); color: var(--claro); }
+/* capa do treinamento: só a imagem, centralizada na altura do cartão (o verde do cartão continua o fundo da capa) */
+.bloco-capa { padding: 0; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(90deg, #021708, #17250a) top / 100% 50% no-repeat, #031608; color: var(--claro); }
+.capa-faixa { display: none; }
 .bloco-capa img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-.bloco-capa .bloco-txt { padding: clamp(18px, 2.4vw, 24px) clamp(22px, 3vw, 32px) clamp(22px, 3vw, 30px); }
-.bloco-capa p { color: rgba(244, 247, 242, 0.85); }
 .bloco-coluna { display: flex; flex-direction: column; }
 .bloco-coluna .bolha { margin-block: auto; }
 .bloco-coluna > p:first-of-type { margin-bottom: 18px; }
@@ -583,6 +583,9 @@ p { margin: 0; text-wrap: pretty; }
   .bento:not(.bento-fora) { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; margin-inline: calc(-1 * clamp(20px, 5vw, 40px)); padding-inline: clamp(20px, 5vw, 40px); scroll-padding-inline: clamp(20px, 5vw, 40px); scroll-timeline: --trilho x; }
   .bento:not(.bento-fora)::-webkit-scrollbar { display: none; }
   .bento:not(.bento-fora) > .bloco { flex: 0 0 92%; scroll-snap-align: start; }
+  .bento:not(.bento-fora) > .bloco-capa { display: none; }
+  .capa-faixa { display: block; margin-bottom: 14px; border-radius: 24px; overflow: hidden; box-shadow: 0 24px 50px -40px rgba(6, 48, 9, 0.5); }
+  .capa-faixa img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
   .bento:not(.bento-fora) > .revela { opacity: 1; transform: none; transition: none; }
   .bento-fora { margin-top: 28px; }
   @supports (animation-timeline: scroll()) {

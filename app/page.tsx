@@ -329,13 +329,14 @@ export default function Home() {
               </h2>
               <p className="lead">Com equipe ativa, metas claras e rotina de vendas funcionando.</p>
             </div>
+            <h3 className="so-leitor">Treinamento de vendas · Método Meta Batida</h3>
+            {/* celular: a capa vira uma faixa acima do trilho (dentro dele sobraria um cartão quase vazio) */}
+            <div className="capa-faixa revela">
+              <img src="/img/capa-meta-batida.webp" alt="Capa do treinamento de vendas Método Meta Batida, da ObraLink" loading="lazy" width={1600} height={900} />
+            </div>
             <div className="bento">
               <article className="bloco bloco-capa b-3 revela">
                 <img src="/img/capa-meta-batida.webp" alt="Capa do treinamento de vendas Método Meta Batida, da ObraLink" loading="lazy" width={1600} height={900} />
-                <div className="bloco-txt">
-                  <h3 className="so-leitor">Treinamento de vendas · Método Meta Batida</h3>
-                  <p>Abordagem, sondagem, demonstração, fechamento e pós-venda: o processo que diferencia um vendedor de um tirador de pedido.</p>
-                </div>
               </article>
               <article className="bloco bloco-coluna b-3 revela">
                 <h3>Script de vendas</h3>
