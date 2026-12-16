@@ -9,7 +9,8 @@ const PILARES = [
     nome: "Construção Estratégica",
     texto:
       "Construímos o plano personalizado da sua loja. Aqui conectamos dados reais do seu negócio com nossa metodologia, para definir exatamente o que será feito, em qual ordem e com qual objetivo comercial.",
-    etapas: ["Documento de boas-vindas", "Coleta de acessos (com suporte técnico remoto)", "Briefing comercial", "Imersão estratégica + plano de ação", "Definição de metas comerciais"],
+    // etapas como a ObraLink faz hoje na prática (texto do Gabriel, 16/12)
+    etapas: ["Reunião de Briefing para construção do Plano de Ação personalizado", "Coleta de acessos", "Reunião de Definição de Metas Comerciais", "Imersão Estratégica + Plano de Ação"],
   },
   {
     nome: "Engrenagem de Vendas",
