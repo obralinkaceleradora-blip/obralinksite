@@ -186,7 +186,7 @@ export default function Home() {
           </div>
 
           {/* ObraLink CRM · animação feita no Figma e exportada em vídeo */}
-          <div className="cabeca revela" id="crm" style={{ marginTop: "clamp(96px, 13vw, 160px)" }}>
+          <div className="cabeca revela" id="crm" style={{ marginTop: "var(--bloco)" }}>
             <h2 id="t-crm">
               Controle suas vendas com o <span className="acento">CRM</span>.
             </h2>
@@ -360,7 +360,7 @@ export default function Home() {
                 </div>
                 <p className="fonte">Responder o cliente no máximo em 5 minutos tende a aumentar a chance de uma venda em até 80%.</p>
               </article>
-              <article className="bloco b-2 revela">
+              <article className="bloco bloco-coluna b-2 revela">
                 <h3>Rotina do vendedor</h3>
                 <ol className="agenda">
                   <li>

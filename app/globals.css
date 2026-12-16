@@ -19,6 +19,13 @@
   --otimo: #0b5e1a;
   --sombra: 0 30px 80px -30px rgba(0, 0, 0, 0.55), 0 8px 24px -12px rgba(0, 0, 0, 0.35);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* régua de espaçamento vertical (revista em 16/12). Mexer aqui muda a página inteira */
+  --sec-clara: clamp(56px, 8vw, 104px);   /* respiro de cima e de baixo das folhas claras */
+  --sec-escura: clamp(64px, 9vw, 116px);  /* idem nas seções escuras (clara + moldura dá quase o mesmo) */
+  --sec-fecho: clamp(80px, 12vw, 150px);  /* seção final, um pouco mais de ar */
+  --cab: clamp(32px, 5vw, 56px);          /* do cabeçalho da seção até o conteúdo */
+  --bloco: clamp(64px, 9vw, 112px);       /* entre dois blocos grandes da mesma seção */
+  --sub: clamp(40px, 6vw, 64px);          /* entre partes menores da mesma seção */
 }
 
 * { box-sizing: border-box; }
@@ -124,7 +131,7 @@ p { margin: 0; text-wrap: pretty; }
   .prova span { max-width: 244px; text-align: left; align-items: flex-start; text-wrap: balance; }
   .prova svg { margin-top: 3px; }
 }
-.palco { position: relative; margin-top: clamp(48px, 6vw, 72px); display: grid; place-items: center; padding-bottom: clamp(48px, 7vw, 96px); }
+.palco { position: relative; margin-top: clamp(48px, 6vw, 72px); display: grid; place-items: center; padding-bottom: clamp(40px, 5vw, 64px); }
 .palco-selo { position: absolute; left: 50%; top: -6%; transform: translateX(-50%); width: min(900px, 132vw); pointer-events: none; filter: drop-shadow(0 0 46px rgba(252, 189, 24, 0.28)); }
 .palco-selo svg { width: 100%; height: auto; display: block; }
 .palco::after { content: ""; position: absolute; inset: auto 0 0 0; height: 40%; background: linear-gradient(transparent, var(--tinta)); z-index: 1; pointer-events: none; }
@@ -187,7 +194,7 @@ p { margin: 0; text-wrap: pretty; }
 .folha {
   position: relative; isolation: isolate; color: var(--verde); background: var(--areia);
   border-radius: clamp(22px, 3vw, 40px); overflow: hidden;
-  padding-block: clamp(72px, 10vw, 128px);
+  padding-block: var(--sec-clara);
 }
 .folha::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
@@ -202,8 +209,8 @@ p { margin: 0; text-wrap: pretty; }
 }
 .folha .lead { color: rgba(6, 48, 9, 0.78); }
 .folha .acento { color: var(--verde); background: linear-gradient(transparent 60%, rgba(252, 189, 24, 0.9) 60%, rgba(252, 189, 24, 0.9) 92%, transparent 92%); padding-inline: 3px; }
-.secao { padding-block: clamp(80px, 11vw, 140px); }
-.cabeca { max-width: 840px; margin: 0 auto clamp(40px, 6vw, 64px); text-align: center; }
+.secao { padding-block: var(--sec-escura); }
+.cabeca { max-width: 840px; margin: 0 auto var(--cab); text-align: center; }
 .cabeca .lead { margin-top: 20px; }
 
 /* venda passiva */
@@ -222,7 +229,7 @@ p { margin: 0; text-wrap: pretty; }
   .ciclo > :nth-child(4) { display: none; }
   .ciclo-passo { text-align: center; justify-content: center; padding-inline: 16px; }
 }
-.gargalos-titulo { text-align: center; margin-top: clamp(56px, 8vw, 88px); font-size: 1.05rem; font-weight: 700; }
+.gargalos-titulo { text-align: center; margin-top: var(--sub); font-size: 1.05rem; font-weight: 700; }
 .gargalos { list-style: none; margin: 22px auto 0; padding: 0; max-width: 980px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--linha-verde); border-radius: 22px; overflow: hidden; border: 1px solid var(--linha-verde); }
 .gargalos li { background: rgba(255, 255, 255, 0.78); padding: 24px 26px; display: flex; gap: 16px; align-items: flex-start; font-weight: 600; font-size: 1.04rem; line-height: 1.45; }
 .ico-x { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--verde); color: var(--ambar); }
@@ -253,7 +260,7 @@ p { margin: 0; text-wrap: pretty; }
 }
 
 /* funil */
-.funil { position: relative; width: min(620px, 100%); margin: 0 auto clamp(56px, 8vw, 88px); display: grid; gap: 10px; }
+.funil { position: relative; width: min(620px, 100%); margin: 0 auto var(--sub); display: grid; gap: 10px; }
 .funil-etapa { position: relative; z-index: 1; margin-inline: auto; height: clamp(84px, 11vw, 104px); display: grid; place-content: center; text-align: center; color: var(--verde); }
 .funil-etapa::before { content: ""; position: absolute; inset: 0; z-index: -1; }
 .funil-etapa-0 { width: 100%; }
@@ -275,7 +282,7 @@ p { margin: 0; text-wrap: pretty; }
 .campanha p { margin-top: 12px; color: var(--musgo); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; list-style: none; padding: 0; }
 .chips li { font-size: 0.85rem; font-weight: 600; padding: 7px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); border: 1px solid var(--linha); }
-.criativos { max-width: 860px; margin: clamp(48px, 7vw, 72px) auto 0; text-align: center; font-size: clamp(1.12rem, 2vw, 1.38rem); line-height: 1.55; font-weight: 500; }
+.criativos { max-width: 860px; margin: var(--sub) auto 0; text-align: center; font-size: clamp(1.12rem, 2vw, 1.38rem); line-height: 1.55; font-weight: 500; }
 .criativos strong { color: var(--ambar); font-weight: 700; }
 @media (max-width: 760px) { .campanhas { grid-template-columns: 1fr; } }
 
@@ -321,6 +328,9 @@ p { margin: 0; text-wrap: pretty; }
 .agenda { list-style: none; margin: 14px 0 0; padding: 0; display: grid; }
 .agenda li { display: grid; grid-template-columns: 58px 1fr; gap: 12px; padding: 9px 0; border-top: 1px dashed rgba(6, 48, 9, 0.18); font-size: 0.92rem; font-weight: 600; }
 .agenda time { font-weight: 800; }
+/* quando o cartão é mais alto que a lista, a frase final encosta no pé e as linhas ganham ar */
+.bloco-coluna .agenda { flex: 1; align-content: space-between; }
+.bloco-coluna > .agenda-lei { margin-bottom: 0; }
 .agenda-lei { margin-top: 14px; font-size: 0.88rem; font-weight: 700; color: var(--verde) !important; }
 .calendario { margin-top: 10px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; font-size: 0.7rem; font-weight: 700; text-align: center; }
 .calendario span { aspect-ratio: 1; display: grid; place-items: center; border-radius: 7px; background: rgba(6, 48, 9, 0.05); color: rgba(6, 48, 9, 0.6); }
@@ -465,7 +475,7 @@ p { margin: 0; text-wrap: pretty; }
 }
 
 /* fecho */
-.fecho { overflow: hidden; text-align: center; padding-block: clamp(110px, 15vw, 190px); }
+.fecho { overflow: hidden; text-align: center; padding-block: var(--sec-fecho); }
 .fecho-selo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(1000px, 150vw); opacity: 0.24; pointer-events: none; z-index: -1; }
 .fecho-selo svg { width: 100%; height: auto; }
 .fecho h2 { max-width: 19ch; margin-inline: auto; }
@@ -666,8 +676,8 @@ html { scroll-padding-top: 76px; }
 @media (max-width: 720px) { #t-metodo + .lead { display: none; } }
 
 /* ===== ecossistema ObraLink: três cartões que viram "Meta batida" (desenho e motion do Figma, 16/12) ===== */
-.eco { margin-top: clamp(88px, 12vw, 150px); }
-.eco-cabeca { text-align: center; margin-bottom: clamp(36px, 5vw, 56px); }
+.eco { margin-top: var(--bloco); }
+.eco-cabeca { text-align: center; margin-bottom: var(--cab); }
 .eco-formula { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; }
 .eco-pilula { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px 9px 14px; border-radius: 999px; font-size: 0.94rem; font-weight: 700; letter-spacing: -0.01em; color: var(--claro); background: rgba(244, 247, 242, 0.05); border: 1px solid rgba(252, 189, 24, 0.35); }
 .eco-pilula::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--ambar); }
