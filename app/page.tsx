@@ -569,10 +569,10 @@ export default function Home() {
             <div className="em-maos">
               <p>Para o diagnóstico, tenha em mãos:</p>
               <ul>
-                <li>Faturamento médio mensal</li>
-                <li>Número de vendedores</li>
-                <li>Principais categorias</li>
-                <li>Seu maior desafio comercial hoje</li>
+                <li>Relatório Financeiro</li>
+                <li>Relatório de Vendas</li>
+                <li>Números da Loja</li>
+                <li>Seu Maior Desafio Hoje</li>
               </ul>
             </div>
             <div className="acoes" style={{ marginTop: 36 }}>

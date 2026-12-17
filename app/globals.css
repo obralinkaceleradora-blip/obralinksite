@@ -441,8 +441,13 @@ p { margin: 0; text-wrap: pretty; }
 .passo h3 { padding-top: 16px; }
 .passo p { margin-top: 8px; color: rgba(6, 48, 9, 0.8); }
 .em-maos { max-width: 860px; margin: 18px auto 0; padding: clamp(22px, 3vw, 30px); border-radius: 24px; background: var(--verde); color: var(--claro); display: grid; gap: 14px; font-weight: 600; }
-.em-maos ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.em-maos li { padding: 8px 14px; border-radius: 999px; background: rgba(252, 189, 24, 0.15); color: var(--ambar); font-weight: 700; font-size: 0.9rem; }
+/* os quatro itens lado a lado numa linha só (pedido do Gabriel, 16/12); em tela estreita, dois a dois */
+.em-maos ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, auto); gap: 8px; }
+.em-maos li { padding: 8px 14px; border-radius: 999px; background: rgba(252, 189, 24, 0.15); color: var(--ambar); font-weight: 700; font-size: 0.9rem; text-align: center; white-space: nowrap; }
+@media (max-width: 900px) {
+  .em-maos ul { grid-template-columns: 1fr 1fr; }
+  .em-maos li { white-space: normal; border-radius: 16px; display: grid; place-items: center; padding: 10px 12px; line-height: 1.25; }
+}
 
 /* quem conduz */
 .lider { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(28px, 5vw, 64px); align-items: center; max-width: 1040px; margin-inline: auto; }
