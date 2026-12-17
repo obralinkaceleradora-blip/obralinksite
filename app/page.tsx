@@ -172,78 +172,6 @@ export default function Home() {
         </section>
       </div>
 
-      {/* ficha: dobra escura · tour do ObraLink Pro + ObraLink CRM + gestão e educação */}
-      <section className="escuro grade secao" aria-labelledby="t-gestao" id="sistema">
-        <div className="wrap">
-          <div className="cabeca revela">
-            <h2 id="t-gestao">
-              App <span className="acento">ObraLink Pro</span>
-            </h2>
-            <p className="lead">Sua loja no ritmo da meta, todo dia.</p>
-          </div>
-          <div className="revela">
-            <TourPro />
-          </div>
-
-          {/* ObraLink CRM · animação feita no Figma e exportada em vídeo */}
-          <div className="cabeca revela" id="crm" style={{ marginTop: "var(--bloco)" }}>
-            <h2 id="t-crm">
-              Controle suas vendas com o <span className="acento">CRM</span>.
-            </h2>
-            <p className="lead">ObraLink CRM: o CRM próprio da ObraLink para lojas de material de construção.</p>
-          </div>
-          <div className="revela">
-            <CrmDemo />
-          </div>
-          <Ecossistema />
-          {/* cartões de gestão e educação: saíram a pedido do Gabriel (16/12), que pôs o Ecossistema no lugar; ligam de volta em lib/config.ts */}
-          {config.mostrarGestao && (
-            <>
-            <p className="lead" style={{ textAlign: "center", maxWidth: "62ch", margin: "clamp(56px, 8vw, 88px) auto clamp(32px, 5vw, 48px)" }}>
-              Um consultor da ObraLink realiza reuniões mensais para acompanhamento das estratégias e entrega de planejamentos para o mês seguinte.
-            </p>
-            <div className="gestao">
-              <article className="card-escuro revela">
-                <h3>Sistema ObraLink</h3>
-                <p>Monitoramento do desempenho da sua loja e das campanhas de tráfego.</p>
-                <ul className="lista-ok">
-                  {["Sistema ObraLink de gestão e acompanhamento", "Suporte no grupo do WhatsApp", "Check-in analítico semanal", "Reunião mensal de resultados", "Planejamento estratégico mensal"].map((i) => (
-                    <li key={i}>
-                      <span className="ico-ok" aria-hidden>
-                        <Check size={15} strokeWidth={3} />
-                      </span>
-                      {i}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-              <article className="card-escuro revela">
-                <h3>ObraLink Academy</h3>
-                <p>Curso de formação profissional voltado para lojas de materiais de construção, para capacitar equipes com conhecimento prático e aplicável no dia a dia da operação.</p>
-                <div className="modulos">
-                  {["Método Meta Batida", "Clube do Profissional", "Controle suas vendas com o CRM", "Manual de stories"].map((m) => (
-                    <div className="modulo" key={m}>
-                      <small>Módulo</small>
-                      {m}
-                    </div>
-                  ))}
-                </div>
-              </article>
-              <article className="card-escuro gestao-larga revela">
-                <h3>Acompanhamento anual de ações</h3>
-                <p>Masterclass mensal ao vivo em grupo e, até o dia 25 de cada mês, arquivos editáveis no Canva para você trocar a logo e programar no seu Instagram.</p>
-                <div className="ano" aria-hidden>
-                  {["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"].map((m) => (
-                    <span key={m}>{m}</span>
-                  ))}
-                </div>
-              </article>
-            </div>
-            </>
-          )}
-        </div>
-      </section>
-
       {/* ficha: dobra clara emoldurada · problema (venda passiva) */}
       <div className="moldura">
         <section className="folha" aria-labelledby="t-trava">
@@ -288,49 +216,6 @@ export default function Home() {
           </div>
         </section>
       </div>
-
-      {/* ficha: dobra escura · funil */}
-      <section className="escuro grade secao" aria-labelledby="t-funil">
-        <div className="wrap">
-          <div className="cabeca revela">
-            <h2 id="t-funil">
-              Transformar anúncios em <span className="acento">orçamentos</span> todos os dias.
-            </h2>
-            <p className="lead">Gerando clientes no balcão e no WhatsApp com consistência e previsibilidade.</p>
-          </div>
-          <div className="revela">
-            <Funil />
-          </div>
-          <div className="campanhas">
-            <article className="campanha revela">
-              <h3>Campanhas temporais</h3>
-              <p>
-                Datas sazonais e oportunidades do setor da construção, criando campanhas específicas para atrair novos clientes e gerar movimento imediato.
-              </p>
-              <ul className="chips">
-                <li>Verão e Inverno</li>
-                <li>Black Friday</li>
-                <li>Dia das Mães e dos Pais</li>
-                <li>Feirões e campanhas temáticas</li>
-              </ul>
-            </article>
-            <article className="campanha revela">
-              <h3>Campanhas perpétuas</h3>
-              <p>
-                Uma estratégia contínua, voltada para gerar orçamentos e leads qualificados todos os meses, independente das datas sazonais.
-              </p>
-              <ul className="chips">
-                <li>Lista de ofertas mensais</li>
-                <li>Vídeos institucionais</li>
-                <li>Diferenciais da loja: estoque, frota, televendas</li>
-              </ul>
-            </article>
-          </div>
-          <p className="criativos">
-            Todos os criativos são roteirizados pela equipe ObraLink, gravados de forma simples pelo cliente e editados por nós com <strong>padrão profissional</strong>.
-          </p>
-        </div>
-      </section>
 
       {/* ficha: dobra clara · engrenagem de vendas (bento) */}
       <div className="moldura">
@@ -461,6 +346,121 @@ export default function Home() {
           </div>
         </section>
       </div>
+
+      {/* ficha: dobra escura · funil */}
+      <section className="escuro grade secao" aria-labelledby="t-funil">
+        <div className="wrap">
+          <div className="cabeca revela">
+            <h2 id="t-funil">
+              Transformar anúncios em <span className="acento">orçamentos</span> todos os dias.
+            </h2>
+            <p className="lead">Gerando clientes no balcão e no WhatsApp com consistência e previsibilidade.</p>
+          </div>
+          <div className="revela">
+            <Funil />
+          </div>
+          <div className="campanhas">
+            <article className="campanha revela">
+              <h3>Campanhas temporais</h3>
+              <p>
+                Datas sazonais e oportunidades do setor da construção, criando campanhas específicas para atrair novos clientes e gerar movimento imediato.
+              </p>
+              <ul className="chips">
+                <li>Verão e Inverno</li>
+                <li>Black Friday</li>
+                <li>Dia das Mães e dos Pais</li>
+                <li>Feirões e campanhas temáticas</li>
+              </ul>
+            </article>
+            <article className="campanha revela">
+              <h3>Campanhas perpétuas</h3>
+              <p>
+                Uma estratégia contínua, voltada para gerar orçamentos e leads qualificados todos os meses, independente das datas sazonais.
+              </p>
+              <ul className="chips">
+                <li>Lista de ofertas mensais</li>
+                <li>Vídeos institucionais</li>
+                <li>Diferenciais da loja: estoque, frota, televendas</li>
+              </ul>
+            </article>
+          </div>
+          <p className="criativos">
+            Todos os criativos são roteirizados pela equipe ObraLink, gravados de forma simples pelo cliente e editados por nós com <strong>padrão profissional</strong>.
+          </p>
+        </div>
+      </section>
+
+      {/* ficha: dobra escura · tour do ObraLink Pro + ObraLink CRM + gestão e educação */}
+      <section className="escuro grade secao" aria-labelledby="t-gestao" id="sistema">
+        <div className="wrap">
+          <div className="cabeca revela">
+            <h2 id="t-gestao">
+              App <span className="acento">ObraLink Pro</span>
+            </h2>
+            <p className="lead">Sua loja no ritmo da meta, todo dia.</p>
+          </div>
+          <div className="revela">
+            <TourPro />
+          </div>
+
+          {/* ObraLink CRM · animação feita no Figma e exportada em vídeo */}
+          <div className="cabeca revela" id="crm" style={{ marginTop: "var(--bloco)" }}>
+            <h2 id="t-crm">
+              Controle suas vendas com o <span className="acento">CRM</span>.
+            </h2>
+            <p className="lead">ObraLink CRM: o CRM próprio da ObraLink para lojas de material de construção.</p>
+          </div>
+          <div className="revela">
+            <CrmDemo />
+          </div>
+          <Ecossistema />
+          {/* cartões de gestão e educação: saíram a pedido do Gabriel (16/12), que pôs o Ecossistema no lugar; ligam de volta em lib/config.ts */}
+          {config.mostrarGestao && (
+            <>
+            <p className="lead" style={{ textAlign: "center", maxWidth: "62ch", margin: "clamp(56px, 8vw, 88px) auto clamp(32px, 5vw, 48px)" }}>
+              Um consultor da ObraLink realiza reuniões mensais para acompanhamento das estratégias e entrega de planejamentos para o mês seguinte.
+            </p>
+            <div className="gestao">
+              <article className="card-escuro revela">
+                <h3>Sistema ObraLink</h3>
+                <p>Monitoramento do desempenho da sua loja e das campanhas de tráfego.</p>
+                <ul className="lista-ok">
+                  {["Sistema ObraLink de gestão e acompanhamento", "Suporte no grupo do WhatsApp", "Check-in analítico semanal", "Reunião mensal de resultados", "Planejamento estratégico mensal"].map((i) => (
+                    <li key={i}>
+                      <span className="ico-ok" aria-hidden>
+                        <Check size={15} strokeWidth={3} />
+                      </span>
+                      {i}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+              <article className="card-escuro revela">
+                <h3>ObraLink Academy</h3>
+                <p>Curso de formação profissional voltado para lojas de materiais de construção, para capacitar equipes com conhecimento prático e aplicável no dia a dia da operação.</p>
+                <div className="modulos">
+                  {["Método Meta Batida", "Clube do Profissional", "Controle suas vendas com o CRM", "Manual de stories"].map((m) => (
+                    <div className="modulo" key={m}>
+                      <small>Módulo</small>
+                      {m}
+                    </div>
+                  ))}
+                </div>
+              </article>
+              <article className="card-escuro gestao-larga revela">
+                <h3>Acompanhamento anual de ações</h3>
+                <p>Masterclass mensal ao vivo em grupo e, até o dia 25 de cada mês, arquivos editáveis no Canva para você trocar a logo e programar no seu Instagram.</p>
+                <div className="ano" aria-hidden>
+                  {["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"].map((m) => (
+                    <span key={m}>{m}</span>
+                  ))}
+                </div>
+              </article>
+            </div>
+            </>
+          )}
+        </div>
+      </section>
 
       {config.mostrarResultados && (
         <section className="escuro grade secao" id="resultados" aria-labelledby="t-resultados">
