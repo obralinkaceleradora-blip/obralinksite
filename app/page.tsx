@@ -584,6 +584,38 @@ export default function Home() {
         </section>
       </div>
 
+      {/* ficha: fecho · pra quem é o método, com o selo em 100% */}
+      <section className="escuro fecho" aria-labelledby="t-fecho">
+        <div className="fecho-selo">
+          <Selo size={1000} alvo={1} duracao={2200} />
+        </div>
+        <div className="wrap">
+          <div className="cabeca revela">
+            <h2 id="t-fecho">
+              Pra quem é o <span className="acento">Método ObraLink</span>
+            </h2>
+            <p className="lead">Para lojas de material de construção, tintas e acabamentos.</p>
+          </div>
+          <div className="pra-quem">
+            <article className="card-escuro revela">
+              <span className="pra-quem-ico" aria-hidden>
+                <TrendingUp size={22} strokeWidth={2.4} />
+              </span>
+              <h3>Lojas que querem faturar mais.</h3>
+              <p>WhatsApp lotado, mas sem venda fechada? Vendedor que só responde, mas não conduz?</p>
+            </article>
+            <article className="card-escuro revela">
+              <span className="pra-quem-ico" aria-hidden>
+                <PiggyBank size={22} strokeWidth={2.4} />
+              </span>
+              <h3>Lojas que faturam muito, mas não veem lucro no fim do mês.</h3>
+              <p>Loja cheia, mas caixa vazio? Aumentar faturamento não é só vender mais. É vender melhor.</p>
+            </article>
+          </div>
+          <div className="acoes">{ctaPrincipal}</div>
+        </div>
+      </section>
+
       {/* ficha: dobra escura · faq (quem conduz desligado em lib/config.ts) */}
       <section className="escuro grade secao" aria-label="Perguntas frequentes">
         <div className="wrap">
@@ -623,38 +655,6 @@ export default function Home() {
               </details>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ficha: fecho · pra quem é o método, com o selo em 100% */}
-      <section className="escuro fecho" aria-labelledby="t-fecho">
-        <div className="fecho-selo">
-          <Selo size={1000} alvo={1} duracao={2200} />
-        </div>
-        <div className="wrap">
-          <div className="cabeca revela">
-            <h2 id="t-fecho">
-              Pra quem é o <span className="acento">Método ObraLink</span>
-            </h2>
-            <p className="lead">Para lojas de material de construção, tintas e acabamentos.</p>
-          </div>
-          <div className="pra-quem">
-            <article className="card-escuro revela">
-              <span className="pra-quem-ico" aria-hidden>
-                <TrendingUp size={22} strokeWidth={2.4} />
-              </span>
-              <h3>Lojas que querem faturar mais.</h3>
-              <p>WhatsApp lotado, mas sem venda fechada? Vendedor que só responde, mas não conduz?</p>
-            </article>
-            <article className="card-escuro revela">
-              <span className="pra-quem-ico" aria-hidden>
-                <PiggyBank size={22} strokeWidth={2.4} />
-              </span>
-              <h3>Lojas que faturam muito, mas não veem lucro no fim do mês.</h3>
-              <p>Loja cheia, mas caixa vazio? Aumentar faturamento não é só vender mais. É vender melhor.</p>
-            </article>
-          </div>
-          <div className="acoes">{ctaPrincipal}</div>
         </div>
       </section>
 
