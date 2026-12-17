@@ -610,7 +610,7 @@ export default function Home() {
             {[
               ["Atende loja de tintas e de acabamentos?", "Sim. A ObraLink é uma aceleradora comercial e de marketing especializada em lojas de material de construção, tintas e acabamentos."],
               ["Preciso gravar vídeos?", "Sim, de forma simples. Todos os criativos são roteirizados pela equipe ObraLink, gravados pelo cliente e editados por nós com padrão profissional."],
-              ["O que a minha loja precisa fazer?", "Executar 100% do que foi planejado, atualizar o sistema ObraLink diariamente, gravar os vídeos no prazo e participar dos encontros. O resultado é 50% nosso e 50% seu."],
+              ["O que a minha loja precisa fazer?", "Executar 100% do que foi planejado, atualizar o sistema ObraLink Pro diariamente, gravar os vídeos no prazo e participar dos encontros. O resultado é 50% nosso e 50% seu."],
               ["Como é o acompanhamento?", "Check-in analítico semanal, reunião mensal de resultados, planejamento estratégico mensal e suporte no grupo do WhatsApp."],
               ...(config.mostrarPreco ? [["Quanto custa?", "O ObraLink Pro custa R$ 2.997,00 por mês."]] : []),
             ].map(([q, r]) => (

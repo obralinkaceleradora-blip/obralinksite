@@ -33,8 +33,8 @@ const PILARES = [
   {
     nome: "Gestão e Educação",
     texto:
-      "Sistema ObraLink de gestão e acompanhamento, suporte no grupo do WhatsApp, planejamento estratégico mensal, check-in analítico semanal, reunião mensal de resultados, ObraLink Academy e masterclass mensal.",
-    etapas: ["Sistema ObraLink de gestão", "Check-in analítico semanal", "Reunião mensal de resultados", "Planejamento estratégico mensal", "ObraLink Academy e masterclass"],
+      "Sistema ObraLink Pro de gestão e acompanhamento, suporte no grupo do WhatsApp, planejamento estratégico mensal, check-in analítico semanal, reunião mensal de resultados, ObraLink Academy e masterclass mensal.",
+    etapas: ["Sistema ObraLink Pro de gestão", "Check-in analítico semanal", "Reunião mensal de resultados", "Planejamento estratégico mensal", "ObraLink Academy e masterclass"],
   },
 ];
 
