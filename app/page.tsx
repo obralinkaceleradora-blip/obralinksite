@@ -358,7 +358,7 @@ export default function Home() {
                   Olá <mark>[nome]</mark>! Aqui é <mark>[seu nome]</mark>, especialista em vendas da <mark>[nome da loja]</mark>. Vi que você se interessou pelo nosso{" "}
                   <mark>[nome do produto]</mark>.<small>mensagem inicial do script</small>
                 </div>
-                <p className="fonte">Responder o cliente no máximo em 5 minutos tende a aumentar a chance de uma venda em até 80%.</p>
+                <p className="fonte">Os outros 40% das vendas estão nas 2ª, 3ª e 4ª tentativas.</p>
               </article>
               <article className="bloco bloco-coluna b-2 revela">
                 <h3>Rotina do vendedor</h3>
@@ -482,6 +482,7 @@ export default function Home() {
                     Em uma cidade com menos de 10 mil habitantes no interior do Maranhão. Organizamos o comercial, treinamos o time, estruturamos campanhas e ações estratégicas e acompanhamos a operação de perto, toda semana.
                   </p>
                 </div>
+                <span className="tag tag-linha case-outros">Outros clientes</span>
                 <div className="resultados">
                   <div className="resultado">
                     <div className="resultado-num">

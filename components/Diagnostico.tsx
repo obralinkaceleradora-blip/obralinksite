@@ -7,9 +7,9 @@ import { linkWhatsapp } from "@/lib/config";
 
 const CORES = ["var(--ruim)", "var(--razoavel)", "var(--bom)", "var(--otimo)"];
 
-function Medidor({ nivel }: { nivel: number }) {
+function Medidor({ nivel, degrau, degraus }: { nivel: number; degrau: number; degraus: number }) {
   const N = 12;
-  const acesos = Math.round(((nivel + 1) / 4) * N);
+  const acesos = Math.round(((degrau + 1) / degraus) * N);
   return (
     <svg viewBox="0 0 100 56" className="medidor" aria-hidden>
       {Array.from({ length: N }).map((_, i) => {
@@ -40,7 +40,7 @@ export function Diagnostico() {
   return (
     <div className="diag">
       <div className="diag-grade">
-        {res.map(({ ind, v, nivel, rotulo }) => (
+        {res.map(({ ind, v, nivel, rotulo, degrau, degraus }) => (
           <div className="diag-item" key={ind.id}>
             <div className="diag-cabeca">
               <label htmlFor={`d-${ind.id}`}>{ind.nome}</label>
@@ -60,7 +60,7 @@ export function Diagnostico() {
               aria-describedby={`h-${ind.id}`}
             />
             <div className="diag-rodape">
-              <Medidor nivel={nivel} />
+              <Medidor nivel={nivel} degrau={degrau} degraus={degraus} />
               <span className="diag-rotulo" style={{ color: CORES[nivel] }} aria-live="polite">
                 {rotulo}
               </span>
