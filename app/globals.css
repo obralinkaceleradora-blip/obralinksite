@@ -119,8 +119,7 @@ p { margin: 0; text-wrap: pretty; }
 
 /* hero */
 .hero { padding-top: clamp(36px, 7vh, 84px); overflow: hidden; text-align: center; }
-/* título em duas linhas no desktop (pedido do Gabriel, 16/12): sem limite de largura, letra menor que a dos outros h1 */
-.hero h1 { margin-inline: auto; max-width: none; font-size: clamp(1.9rem, 4.3vw, 3.9rem); line-height: 1.06; text-wrap: balance; }
+.hero h1 { margin-inline: auto; max-width: 17.5ch; }
 .hero-selo { display: inline-flex; margin: 0 0 22px; padding: 7px 16px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.02em; color: var(--ambar); border: 1px solid rgba(252, 189, 24, 0.4); background: rgba(252, 189, 24, 0.08); }
 .hero .lead { margin: 26px auto 0; max-width: 42ch; }
 .hero .acoes { margin-top: 38px; }

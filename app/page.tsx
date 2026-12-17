@@ -32,9 +32,9 @@ const PARCEIROS = [
 // dias do calendário de exemplo (Proposta p8): mês inteiro = Festival da Primavera,
 // uma semana = Semana Especial, toda sexta = SPO (sexta do produto e oferta)
 // título do hero palavra por palavra, para a entrada em onda (o texto é o mesmo; * marca a palavra em âmbar)
-const TITULO = "Aumente suas Vendas através do Método *Referência para Lojas MatCon".split(" ");
-// palavras que não se separam da seguinte na quebra de linha ("do Método Referência" anda junto)
-const COLA = new Set(["do", "Método"]);
+const TITULO = "O Método *Referência no Brasil para Lojas MatCon".split(" ");
+// palavras que não se separam da seguinte na quebra de linha ("no Brasil" anda junto)
+const COLA = new Set(["no"]);
 const GRUPOS = TITULO.reduce<number[][]>((gs, _p, i) => {
   const ult = gs[gs.length - 1];
   if (ult && COLA.has(TITULO[ult[ult.length - 1]].replace("*", ""))) ult.push(i);
