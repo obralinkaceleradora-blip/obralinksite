@@ -324,22 +324,10 @@ export default function Home() {
                 <div>
                   <span className="tag">ObraLink CRM</span>
                   <h3>Implementação do CRM</h3>
-                  <p>CRM não é luxo, é ferramenta de lucro. Com CRM você consegue:</p>
-                  <ul className="lista-ok lista-2">
-                    {["Saber quem comprou, quando e o quê", "Reativar sua base de clientes", "Segmentar ofertas com inteligência", "Cobrar o time por resultado real", "Separar construtores dos clientes finais", "Acompanhar as etapas do funil"].map((i) => (
-                      <li key={i}>
-                        <span className="ico-ok" aria-hidden>
-                          <Check size={15} strokeWidth={3} />
-                        </span>
-                        {i}
-                      </li>
-                    ))}
-                  </ul>
-                  <ul className="recursos" aria-label="Recursos do ObraLink CRM">
-                    {["Automações com IA", "Multiatendimento", "Agente de IA 24h", "WhatsApp e Instagram em uma tela", "Follow-ups programados"].map((r) => (
-                      <li key={r}>{r}</li>
-                    ))}
-                  </ul>
+                  <p>CRM não é luxo, é ferramenta de lucro.</p>
+                  <a className="link-seta" href="#crm">
+                    Ver o ObraLink CRM <ArrowRight aria-hidden size={17} strokeWidth={2.4} />
+                  </a>
                 </div>
                 <ol className="etapas-crm" aria-label="Etapas do funil no ObraLink CRM">
                   {["Entrada dos Leads", "Não Respondeu", "Em Atendimento", "Visita Agendada", "Orçamento Enviado", "Recuperação de Orçamento", "Venda"].map((e) => (
@@ -417,6 +405,24 @@ export default function Home() {
           </div>
           <div className="revela">
             <CrmDemo />
+          </div>
+          <div className="crm-args revela">
+            <p>Com CRM você consegue:</p>
+            <ul className="lista-ok lista-3">
+              {["Saber quem comprou, quando e o quê", "Reativar sua base de clientes", "Segmentar ofertas com inteligência", "Cobrar o time por resultado real", "Separar construtores dos clientes finais", "Acompanhar as etapas do funil"].map((i) => (
+                <li key={i}>
+                  <span className="ico-ok" aria-hidden>
+                    <Check size={15} strokeWidth={3} />
+                  </span>
+                  {i}
+                </li>
+              ))}
+            </ul>
+            <ul className="recursos" aria-label="Recursos do ObraLink CRM">
+              {["Automações com IA", "Multiatendimento", "Agente de IA 24h", "WhatsApp e Instagram em uma tela", "Follow-ups programados"].map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ul>
           </div>
           <Ecossistema />
           {/* cartões de gestão e educação: saíram a pedido do Gabriel (16/12), que pôs o Ecossistema no lugar; ligam de volta em lib/config.ts */}
