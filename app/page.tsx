@@ -122,6 +122,11 @@ export default function Home() {
                 </a>
               </div>
               <p className="prova">
+                {config.mostrarResultados && (
+                  <a className="prova-case" href="#resultados">
+                    Matheus Center: de R$ 120 mil para <b>R$ 255 mil</b> em 5 meses <ArrowRight aria-hidden size={15} strokeWidth={2.4} />
+                  </a>
+                )}
                 <span>
                   <BadgeCheck aria-hidden size={17} strokeWidth={2.2} /> +50 projetos
                 </span>
@@ -487,10 +492,11 @@ export default function Home() {
                   <div className="resultado">
                     <div className="resultado-num">
                       <Conta para={110} prefixo="R$ " sufixo=" mil" />
+                      <small className="resultado-base">em 2 dias normais de acabamento, uns R$ 30 mil</small>
                     </div>
                     <p className="resultado-txt">
-                      <b>Ação Ponta de Estoque</b>
-                      <span>de vendas em apenas 2 dias</span>
+                      <b>Ação Ponta de Estoque de Pisos</b>
+                      <span>de vendas em apenas 2 dias, e desocupou o espaço de estoque da loja</span>
                     </p>
                   </div>
                   <div className="resultado">

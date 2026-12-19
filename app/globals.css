@@ -126,6 +126,11 @@ p { margin: 0; text-wrap: pretty; }
 .prova { position: relative; z-index: 3; margin-top: 22px; font-size: 0.9rem; font-weight: 600; color: rgba(244, 247, 242, 0.6); display: flex; gap: 8px 20px; justify-content: center; flex-wrap: wrap; }
 .prova span { display: inline-flex; align-items: center; gap: 8px; }
 .prova svg { color: var(--ambar); flex: none; }
+/* prova com nome e número logo abaixo do botão; leva aos resultados */
+.prova-case { flex-basis: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; color: rgba(244, 247, 242, 0.86); text-decoration: none; }
+.prova-case b { color: var(--ambar); font-weight: 700; }
+.prova-case svg { color: currentColor; transition: transform 160ms var(--ease); }
+@media (hover: hover) and (pointer: fine) { .prova-case:hover { color: var(--claro); } .prova-case:hover svg { transform: translateX(3px); } }
 @media (max-width: 480px) {
   .prova { flex-direction: column; align-items: center; }
   .prova span { max-width: 244px; text-align: left; align-items: flex-start; text-wrap: balance; }
@@ -385,6 +390,8 @@ p { margin: 0; text-wrap: pretty; }
 .case .resultado-num { font-size: clamp(1.6rem, 2.5vw, 2.05rem); letter-spacing: -0.035em; line-height: 1; }
 .case .resultado-txt b { font-size: 1rem; }
 .case .resultado-txt span { font-size: 0.92rem; }
+/* base de comparação do número (dado do Gabriel) */
+.resultado-base { display: block; margin-top: 8px; font-family: var(--font-sora), system-ui, sans-serif; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0; line-height: 1.35; color: var(--musgo); white-space: normal; }
 .carrossel { display: grid; gap: 14px; }
 .carrossel-trilho { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 50px 100px -40px rgba(0, 0, 0, 0.85), 0 0 0 8px rgba(255, 255, 255, 0.03); background: #0b0b0b; }
 .carrossel-trilho::-webkit-scrollbar { display: none; }
