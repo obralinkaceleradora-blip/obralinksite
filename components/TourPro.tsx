@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef, useState } from "react";
 
-// Telas do Figma "ObraLink Pro — Redesign". Legendas: o subtítulo da própria tela;
+// Telas do Figma "ObraLink Pro, Redesign". Legendas: o subtítulo da própria tela;
 // as marcadas [INVENTADO] no COPY-RASCUNHO foram escritas a partir dos rótulos da tela.
 const TELAS = [
   { nome: "Dashboard", img: "01-dashboard", legenda: "Meta do mês, ritmo ideal e projeção de fechamento." },

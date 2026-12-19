@@ -455,6 +455,8 @@ p { margin: 0; text-wrap: pretty; }
 .diag input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--ambar); border: 4px solid var(--verde); }
 .diag-rodape { display: flex; align-items: center; gap: 12px; }
 .medidor { width: 64px; height: auto; flex: none; }
+.medidor line { transition: stroke 0.3s; }
+@media (prefers-reduced-motion: reduce) { .medidor line { transition: none; } }
 .diag-rotulo { font-weight: 800; font-size: var(--t-md); }
 .diag-rotulo-espera { font-weight: 600; color: var(--c-3); }
 .diag-ajuda { margin-top: 6px; font-size: var(--t-sm); color: var(--c-3); }
@@ -617,10 +619,10 @@ p { margin: 0; text-wrap: pretty; }
 
 /* ObraLink CRM · vídeo da animação (a janela já vem desenhada no vídeo) */
 .crm { max-width: 1120px; margin: 0 auto; text-align: center; }
-.crm-moldura { position: relative; aspect-ratio: 1260 / 700; overflow: hidden; border-radius: 1.27% / 2.29%; background: #f6f7f4; box-shadow: 0 60px 120px -40px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.14), 0 0 0 10px rgba(255, 255, 255, 0.03); }
+.crm-moldura { position: relative; aspect-ratio: 1260 / 700; overflow: hidden; border-radius: var(--r-2); background: #f6f7f4; box-shadow: 0 60px 120px -40px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.14), 0 0 0 10px rgba(255, 255, 255, 0.03); }
 .crm-moldura img, .crm-moldura video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .crm-moldura video:not([src]) { display: none; }
-@media (max-width: 720px) { .crm-moldura { aspect-ratio: 350 / 510; border-radius: 4.57% / 3.14%; } }
+@media (max-width: 720px) { .crm-moldura { aspect-ratio: 350 / 510; border-radius: var(--r-2); } }
 @media (max-width: 720px) {
   .tour-abas { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; margin-inline: calc(-1 * clamp(20px, 5vw, 40px)); padding-inline: clamp(20px, 5vw, 40px); scroll-padding-inline: clamp(20px, 5vw, 40px); scrollbar-width: none; overscroll-behavior-x: contain; }
   .tour-abas::-webkit-scrollbar { display: none; }

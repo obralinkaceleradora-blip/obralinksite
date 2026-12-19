@@ -24,7 +24,7 @@ function Medidor({ nivel, degrau, degraus }: { nivel: number; degrau: number; de
             transform={`rotate(${ang} 50 50)`}
             strokeWidth="5.2"
             strokeLinecap="round"
-            style={{ stroke: i < acesos ? CORES[nivel] : "rgba(6,48,9,.12)", transition: "stroke .3s" }}
+            style={{ stroke: i < acesos ? CORES[nivel] : "rgba(6,48,9,.12)" }}
           />
         );
       })}

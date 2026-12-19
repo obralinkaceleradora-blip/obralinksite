@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import { MessageCircle, Store, Megaphone } from "lucide-react";
 
-// Tela real do ObraLink Pro (Figma "ObraLink Pro — Redesign", 01 · Dashboard)
+// Tela real do ObraLink Pro (Figma "ObraLink Pro, Redesign", 01 · Dashboard)
 // com notificações ilustrativas chegando por cima.
 type Evento = { tipo: "orcamento" | "venda"; canal: "WhatsApp" | "Balcão" | "Anúncio"; item: string; valor: number };
 
