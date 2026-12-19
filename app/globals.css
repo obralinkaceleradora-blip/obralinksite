@@ -587,6 +587,8 @@ p { margin: 0; text-wrap: pretty; }
 @keyframes aviso { 0% { opacity: 0; transform: translateY(14px) scale(0.96); filter: blur(4px); } 14%, 82% { opacity: 1; transform: none; filter: none; } 100% { opacity: 0; transform: translateY(-8px); } }
 @keyframes aviso-rapido { 0% { opacity: 0; transform: translateY(10px) scale(0.97); filter: blur(3px); } 11%, 89% { opacity: 1; transform: none; filter: none; } 100% { opacity: 0; transform: translateY(-6px); } }
 .tela-legenda { margin-top: 18px; font-size: var(--t-xs); color: var(--e-3); font-weight: 400; position: relative; z-index: 3; }
+/* celular: a legenda da tela do topo sai (pedido do Gabriel, 19/12) */
+@media (max-width: 720px) { .tela-legenda { display: none; } }
 @media (max-width: 1180px) { .aviso-esq { left: 2%; } .aviso-dir { right: 2%; } }
 @media (max-width: 720px) {
   .avisos { position: relative; inset: auto; display: grid; gap: 8px; margin-top: 14px; }
