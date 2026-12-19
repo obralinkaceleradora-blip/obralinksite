@@ -266,19 +266,21 @@ p { margin: 0; text-wrap: pretty; }
 
 /* funil */
 .funil { position: relative; width: min(620px, 100%); margin: 0 auto var(--sub); display: grid; gap: 10px; }
-.funil-etapa { position: relative; z-index: 1; margin-inline: auto; height: clamp(84px, 11vw, 104px); display: grid; place-content: center; text-align: center; color: var(--verde); }
+/* degraus em verde; o âmbar fica só na Venda, que é onde o funil chega (mesma lógica da lista de etapas do CRM) */
+.funil-etapa { position: relative; z-index: 1; margin-inline: auto; height: clamp(84px, 11vw, 104px); display: grid; place-content: center; text-align: center; color: var(--claro); }
 .funil-etapa::before { content: ""; position: absolute; inset: 0; z-index: -1; }
 .funil-etapa-0 { width: 100%; }
-.funil-etapa-0::before { background: var(--ambar); clip-path: polygon(0 0, 100% 0, 89% 100%, 11% 100%); }
+.funil-etapa-0::before { background: var(--verde-3); clip-path: polygon(0 0, 100% 0, 89% 100%, 11% 100%); }
 .funil-etapa-1 { width: 76%; }
-.funil-etapa-1::before { background: #f0ad0b; clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%); }
+.funil-etapa-1::before { background: #0f4317; clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%); }
 .funil-etapa-2 { width: 52%; }
-.funil-etapa-2::before { background: #e09a00; clip-path: polygon(0 0, 100% 0, 80% 100%, 20% 100%); }
+.funil-etapa-2 { color: var(--verde); }
+.funil-etapa-2::before { background: var(--ambar); clip-path: polygon(0 0, 100% 0, 80% 100%, 20% 100%); }
 .funil-nome { font-weight: 800; font-size: clamp(1.1rem, 2.4vw, 1.45rem); letter-spacing: 0.04em; text-transform: uppercase; }
 .funil-nota { font-size: 0.82rem; font-weight: 600; opacity: 0.78; }
 @media (max-width: 560px) { .funil-etapa-2::before { clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%); } .funil-nota { font-size: 0.75rem; } }
 .funil-pontos { position: absolute; inset: 0; z-index: 2; pointer-events: none; clip-path: polygon(0 0, 100% 0, 62% 100%, 38% 100%); }
-.funil-pontos i { position: absolute; top: -10px; left: var(--x); width: 7px; height: 7px; border-radius: 50%; background: var(--verde); opacity: 0; animation: cai 3.6s linear infinite; animation-delay: calc(var(--i) * -0.26s); }
+.funil-pontos i { position: absolute; top: -10px; left: var(--x); width: 7px; height: 7px; border-radius: 50%; background: var(--ambar); opacity: 0; animation: cai 3.6s linear infinite; animation-delay: calc(var(--i) * -0.26s); }
 @keyframes cai { 0% { opacity: 0; transform: translateY(0); } 12% { opacity: 0.85; } 85% { opacity: 0.85; } 100% { opacity: 0; transform: translateY(340px); } }
 @media (prefers-reduced-motion: reduce) { .funil-pontos { display: none; } }
 .campanhas { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 1040px; margin-inline: auto; }
