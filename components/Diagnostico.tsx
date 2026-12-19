@@ -34,6 +34,8 @@ function Medidor({ nivel, degrau, degraus }: { nivel: number; degrau: number; de
 
 export function Diagnostico() {
   const [vals, setVals] = useState<Record<string, number>>(Object.fromEntries(indicadores.map((i) => [i.id, i.inicial])));
+  // o veredito só aparece depois que a pessoa mexe no indicador: o número inicial não é o da loja dela
+  const [tocados, setTocados] = useState<Record<string, boolean>>({});
   const res = useMemo(() => indicadores.map((i) => ({ ind: i, v: vals[i.id], ...avaliar(i, vals[i.id]) })), [vals]);
   const resumo = res.map((r) => `${r.ind.nome}: ${formatar(r.ind, r.v)} (${r.rotulo})`).join("\n");
 
@@ -55,15 +57,24 @@ export function Diagnostico() {
               max={ind.max}
               step={ind.passo}
               value={v}
-              onChange={(e) => setVals((s) => ({ ...s, [ind.id]: Number(e.target.value) }))}
+              onChange={(e) => {
+                setVals((s) => ({ ...s, [ind.id]: Number(e.target.value) }));
+                setTocados((s) => (s[ind.id] ? s : { ...s, [ind.id]: true }));
+              }}
               style={{ ["--p" as string]: `${((v - ind.min) / (ind.max - ind.min)) * 100}%` }}
               aria-describedby={`h-${ind.id}`}
             />
             <div className="diag-rodape">
-              <Medidor nivel={nivel} degrau={degrau} degraus={degraus} />
-              <span className="diag-rotulo" style={{ color: CORES[nivel] }} aria-live="polite">
-                {rotulo}
-              </span>
+              <Medidor nivel={nivel} degrau={tocados[ind.id] ? degrau : -1} degraus={degraus} />
+              {tocados[ind.id] ? (
+                <span className="diag-rotulo" style={{ color: CORES[nivel] }} aria-live="polite">
+                  {rotulo}
+                </span>
+              ) : (
+                <span className="diag-rotulo diag-rotulo-espera" aria-live="polite">
+                  Arraste para ver
+                </span>
+              )}
             </div>
             <p className="diag-ajuda" id={`h-${ind.id}`}>
               {ind.ajuda}
