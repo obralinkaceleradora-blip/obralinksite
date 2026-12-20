@@ -377,9 +377,6 @@ export default function Home() {
               </ul>
             </article>
           </div>
-          <p className="criativos">
-            Todos os criativos são roteirizados pela equipe ObraLink, gravados de forma simples pelo cliente e editados por nós com <strong>padrão profissional</strong>.
-          </p>
         </div>
       </section>
 
