@@ -407,8 +407,15 @@ export default function Home() {
             <CrmDemo />
           </div>
           <div className="crm-args revela">
-            <p>Com CRM você consegue:</p>
-            <ul className="lista-ok lista-3">
+            <div className="crm-args-topo">
+              <h3>Com CRM você consegue:</h3>
+              <ul className="recursos" aria-label="Recursos do ObraLink CRM">
+                {["Automações com IA", "Multiatendimento", "Agente de IA 24h", "WhatsApp e Instagram em uma tela", "Follow-ups programados"].map((r) => (
+                  <li key={r}>{r}</li>
+                ))}
+              </ul>
+            </div>
+            <ul className="crm-ganhos">
               {["Saber quem comprou, quando e o quê", "Reativar sua base de clientes", "Segmentar ofertas com inteligência", "Cobrar o time por resultado real", "Separar construtores dos clientes finais", "Acompanhar as etapas do funil"].map((i) => (
                 <li key={i}>
                   <span className="ico-ok" aria-hidden>
@@ -416,11 +423,6 @@ export default function Home() {
                   </span>
                   {i}
                 </li>
-              ))}
-            </ul>
-            <ul className="recursos" aria-label="Recursos do ObraLink CRM">
-              {["Automações com IA", "Multiatendimento", "Agente de IA 24h", "WhatsApp e Instagram em uma tela", "Follow-ups programados"].map((r) => (
-                <li key={r}>{r}</li>
               ))}
             </ul>
           </div>
