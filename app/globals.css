@@ -311,6 +311,14 @@ p { margin: 0; text-wrap: pretty; }
 .campanha p { margin-top: 12px; color: var(--musgo); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; list-style: none; padding: 0; }
 .chips li { font-size: var(--t-sm); font-weight: 600; padding: 7px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); border: 1px solid var(--linha); }
+/* cartões de campanhas no desktop: os chips em duas linhas alinhadas, ocupando a largura do cartão (pedido do Gabriel, 19/12).
+   chips-colunas preenche por coluna, para caber em duas linhas sem mudar a ordem do texto; chip ímpar no fim ocupa a linha inteira */
+@media (min-width: 1120px) {
+  .chips-grade { display: grid; grid-template-columns: auto auto; }
+  .chips-grade li { text-align: center; white-space: nowrap; }
+  .chips-grade li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .chips-colunas { grid-auto-flow: column; grid-template-rows: auto auto; }
+}
 .criativos { max-width: 860px; margin: var(--sub) auto 0; text-align: center; font-size: var(--t-lg); line-height: 1.55; font-weight: 400; }
 .criativos strong { color: var(--ambar); font-weight: 600; }
 @media (max-width: 760px) { .campanhas { grid-template-columns: 1fr; } }

@@ -358,7 +358,7 @@ export default function Home() {
               <p>
                 Datas sazonais e oportunidades do setor da construção, criando campanhas específicas para atrair novos clientes e gerar movimento imediato.
               </p>
-              <ul className="chips">
+              <ul className="chips chips-grade chips-colunas">
                 <li>Verão e Inverno</li>
                 <li>Black Friday</li>
                 <li>Dia das Mães e dos Pais</li>
@@ -370,7 +370,7 @@ export default function Home() {
               <p>
                 Uma estratégia contínua, voltada para gerar orçamentos e leads qualificados todos os meses, independente das datas sazonais.
               </p>
-              <ul className="chips">
+              <ul className="chips chips-grade">
                 <li>Lista de ofertas mensais</li>
                 <li>Vídeos institucionais</li>
                 <li>Diferenciais da loja: estoque, frota, televendas</li>
