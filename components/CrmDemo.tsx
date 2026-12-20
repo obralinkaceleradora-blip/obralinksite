@@ -45,7 +45,6 @@ export function CrmDemo() {
         </picture>
         <video ref={ref} muted loop playsInline preload="none" aria-hidden />
       </div>
-      <figcaption className="tela-legenda">Demonstração com nomes e valores fictícios</figcaption>
     </figure>
   );
 }
