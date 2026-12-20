@@ -41,6 +41,7 @@
   --sec-clara: clamp(56px, 8vw, 104px);   /* respiro de cima e de baixo das folhas claras */
   --sec-escura: clamp(64px, 9vw, 116px);  /* idem nas seções escuras (clara + moldura dá quase o mesmo) */
   --sec-fecho: clamp(80px, 12vw, 150px);  /* seção final, um pouco mais de ar */
+  --entre-escuras: clamp(96px, 11.2vw, 160px); /* do fim de uma seção escura ao começo da seguinte, quando não há folha entre elas */
   --cab: clamp(32px, 5vw, 56px);          /* do cabeçalho da seção até o conteúdo */
   --bloco: clamp(64px, 9vw, 112px);       /* entre dois blocos grandes da mesma seção */
   --sub: clamp(40px, 6vw, 64px);          /* entre partes menores da mesma seção */
@@ -237,6 +238,10 @@ p { margin: 0; text-wrap: pretty; }
 .folha .lead { color: var(--c-2); }
 .folha .acento { color: var(--verde); background: linear-gradient(transparent 60%, rgba(252, 189, 24, 0.9) 60%, rgba(252, 189, 24, 0.9) 92%, transparent 92%); padding-inline: 3px; }
 .secao { padding-block: var(--sec-escura); }
+/* duas seções escuras seguidas não têm borda entre si, então os dois respiros somavam 232px de vazio.
+   A soma cai para a faixa de 96 a 160px (ritmo entre seções da skill interface-2026). Revisto em 19/12 */
+.escuro.secao + .escuro.secao { padding-top: calc(var(--entre-escuras) - var(--sec-escura)); }
+/* o fecho não entra na regra: o selo dele é cortado na borda de baixo e funciona como divisa, igual à borda de uma folha */
 .cabeca { max-width: 840px; margin: 0 auto var(--cab); text-align: center; }
 .cabeca .lead { margin-top: 20px; }
 
