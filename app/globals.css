@@ -793,8 +793,10 @@ html { scroll-padding-top: 76px; }
   .eco-sub { margin-top: 2px; }
   .eco-cartao p { grid-column: 1 / -1; margin-top: 14px; font-size: var(--t-md); }
   .eco-em-meta .eco-cartao { transform: translateY(calc(var(--k) * (100% + var(--vao)))) scale(0.62); }
-  .eco-meta-bloco { flex-direction: column; gap: 18px; padding: 30px 28px 32px; border-radius: var(--r-3); text-align: center; }
-  .eco-selo { width: 128px; height: 128px; }
+  /* o resultado ocupa o palco inteiro: os três cartões viram um só, sem buraco em volta (19/12) */
+  .eco-meta { place-items: stretch; }
+  .eco-meta-bloco { flex-direction: column; justify-content: center; gap: 26px; padding: 30px 24px 32px; border-radius: var(--r-3); text-align: center; }
+  .eco-selo { width: 176px; height: 176px; }
   .eco-selo b { font-size: var(--t-2xl); }
   .eco-meta-txt strong { font-size: var(--t-h1); }
   .eco-meta-txt span { font-size: var(--t-sm); }
@@ -802,6 +804,14 @@ html { scroll-padding-top: 76px; }
   .eco-pilula::before { width: 10px; height: 10px; }
   .eco-formula { gap: 8px; margin-top: 22px; }
 }
+/* celular estreito: a fórmula quebra antes do segundo "+", que desce junto com o CRM em vez de sobrar no fim da linha */
+@media (max-width: 520px) {
+  .eco-formula { row-gap: 4px; }
+  .eco-formula > :nth-child(1) { order: 1; } .eco-formula > :nth-child(2) { order: 2; } .eco-formula > :nth-child(3) { order: 3; }
+  .eco-formula::before { content: ""; order: 4; flex-basis: 100%; height: 0; }
+  .eco-formula > :nth-child(4) { order: 5; } .eco-formula > :nth-child(5) { order: 6; }
+}
+@media (max-width: 350px) { .eco-pilula { font-size: var(--t-xs); padding: 7px 11px 7px 9px; } }
 @media (prefers-reduced-motion: reduce) { .eco-cartao, .eco-meta, .eco-selo line, .eco-selo b { transition: none !important; } }
 
 /* ===== hero no celular: topo mais justo, para o título e os botões caberem na primeira tela (16/12) ===== */

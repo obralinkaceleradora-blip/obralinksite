@@ -20,7 +20,10 @@ export function Ecossistema() {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setVisto(e.isIntersecting), { threshold: 0.45 });
+    // no celular o palco é alto (três cartões empilhados): a virada só começa com ele quase todo na tela, para o resultado não aparecer cortado
+    const estreito = window.matchMedia("(max-width: 860px)").matches;
+    const limiar = estreito ? Math.min(0.8, (window.innerHeight * 0.85) / Math.max(el.offsetHeight, 1)) : 0.45;
+    const io = new IntersectionObserver(([e]) => setVisto(e.isIntersecting && e.intersectionRatio >= limiar - 0.02), { threshold: [0, limiar] });
     io.observe(el);
     return () => io.disconnect();
   }, []);
