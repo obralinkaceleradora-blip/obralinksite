@@ -320,6 +320,8 @@ p { margin: 0; text-wrap: pretty; }
   .chips-colunas { grid-auto-flow: column; grid-template-rows: auto auto; }
 }
 .criativos { max-width: 860px; margin: var(--sub) auto 0; text-align: center; font-size: var(--t-lg); line-height: 1.55; font-weight: 400; }
+/* celular: a frase dos criativos sai (pedido do Gabriel, 19/12); a mesma informação segue no FAQ */
+@media (max-width: 720px) { .criativos { display: none; } }
 .criativos strong { color: var(--ambar); font-weight: 600; }
 @media (max-width: 760px) { .campanhas { grid-template-columns: 1fr; } }
 
